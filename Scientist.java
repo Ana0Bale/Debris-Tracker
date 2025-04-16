@@ -22,6 +22,8 @@ public class Scientist implements GeneralMember ,TrackingSystem{
 
     public void trackObjects(int menuOption){
         System.out.println("Record ID, Satellite Name, Country, Orbit Type, Launch Year, Launch Site, Longitude, Avg. Longitude, Geohash, and Days Old.");
+        switch(menuOption){
+            case 1: 
     }
     public void assessOrbitStatus(int menuOption){
         if(menuOption == 0){
