@@ -12,12 +12,14 @@ public class MenuPopup{
     public LinkedList<RocketBody> rocketbodyObjectsList;
     public LinkedList<Debris> debrisObjectsList;
     public LinkedList<Payload> payloadObjectsList; 
-    public LinkedList<Unknown> unknownObjectsList;  
-    public MenuPopup(LinkedList<RocketBody> rocketbodyObjectsList, LinkedList<Debris> debrisObjectsList, LinkedList<Payload> payloadObjectsList, LinkedList<Unknown> unknownObjectsList){
+    public LinkedList<Unknown> unknownObjectsList;
+    public LinkedList<LeoObject> LeoObjectsList
+    public MenuPopup(LinkedList<RocketBody> rocketbodyObjectsList, LinkedList<Debris> debrisObjectsList, LinkedList<Payload> payloadObjectsList, LinkedList<Unknown> unknownObjectsList, LinkedList<LeoObject> LeoObjectsList){
         this.rocketbodyObjectsList = rocketbodyObjectsList;
         this.debrisObjectsList = debrisObjectsList;
         this.payloadObjectsList = payloadObjectsList;
         this.unknownObjectsList = unknownObjectsList;
+        this.LeoObjectsList = leoObjectsList;
 
     }
     public void printMenu(){ //throws IOException{} FOR FILE READER
