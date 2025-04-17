@@ -64,7 +64,7 @@ public class Scientist implements GeneralMember ,TrackingSystem{
         }
     
     //public void assessOrbitStatus(int menuOption){
-    public void assessOrbitStatus(int menuOption,LinkedList<LeoObject> LeoObjectsList){
+    public void assessOrbitStatus(int menuOption,LinkedList<LeoObject> LeoObjectsList, LinkedList<Debris> debrisObjectsList){
             if(menuOption == 0){
                 for(int i = 0; i < unknownObjectsList.size(); i++){
                     Unknown unknown = unknownObjectsList.get(i);
