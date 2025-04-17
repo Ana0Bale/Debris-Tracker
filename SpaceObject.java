@@ -120,3 +120,19 @@ class Unknown extends SpaceObject{
         return unknownObjectsList;
     }
 }
+//remove if does not work
+class LeoObject extends SpaceObject{
+    public LeoObject(String[] row){
+        super(row);
+    }
+    public static LinkedList<LeoObject> LeoObjectInformation(LinkedList<String[]> csvlinkedList){ 
+        LinkedList<LeoObject> LeoObjectsList = new LinkedList<>();
+        for(int i = 0; i < csvlinkedList.size(); i++){
+            String[] row =  csvlinkedList.get(i);
+            if(row[4].equals("LEO")){
+                LeoObjectsList.add(new LeoObject(row));
+            }
+        }
+        return LeoObjectsList;
+    }
+}
