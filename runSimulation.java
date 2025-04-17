@@ -11,8 +11,9 @@ public class runSimulation{
         LinkedList<Debris> debrisObjectsList = Debris.debrisObjectInformation(objectsList);
         LinkedList<Payload> payloadObjectsList = Payload.payloadObjectInformation(objectsList);
         LinkedList<Unknown> unknownObjectsList = Unknown.unknownObjectInformation(objectsList);
+        LinkedList<LeoObject> LeoObjectsList = LeoObject.leoObjectInformation(objectsList);
 
-        MenuPopup menu = new MenuPopup(rocketbodyObjectsList, debrisObjectsList, payloadObjectsList, unknownObjectsList);
+        MenuPopup menu = new MenuPopup(rocketbodyObjectsList, debrisObjectsList, payloadObjectsList, unknownObjectsList, LeoObjectsList);
         menu.printMenu();
 
         //String filePath = "C:/Users/baile/OneDrive/CS3331/rso_metrics.csv";
