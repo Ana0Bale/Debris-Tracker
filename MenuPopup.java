@@ -1,6 +1,7 @@
 package cs3331System;
 
-import java.util.LinkedList;
+import java.io.IOException;
+//import java.util.LinkedList;
 //import java.io.BufferedReader;
 //import java.io.FileNotFoundException;
 //import java.io.FileReader;
@@ -9,19 +10,9 @@ import java.util.LinkedList;
 import java.util.Scanner;
 
 public class MenuPopup{
-    public LinkedList<RocketBody> rocketbodyObjectsList;
-    public LinkedList<Debris> debrisObjectsList;
-    public LinkedList<Payload> payloadObjectsList; 
-    public LinkedList<Unknown> unknownObjectsList;  
-    public MenuPopup(LinkedList<RocketBody> rocketbodyObjectsList, LinkedList<Debris> debrisObjectsList, LinkedList<Payload> payloadObjectsList, LinkedList<Unknown> unknownObjectsList){
-        this.rocketbodyObjectsList = rocketbodyObjectsList;
-        this.debrisObjectsList = debrisObjectsList;
-        this.payloadObjectsList = payloadObjectsList;
-        this.unknownObjectsList = unknownObjectsList;
-
-    }
-    public void printMenu(){ //throws IOException{} FOR FILE READER
+    public void printMenu() throws IOException{ //throws IOException{} FOR FILE READER
         Scanner input = new Scanner(System.in);
+        Scientist scientist = new Scientist(null, null);
         int mainMenuChoice;
         int ScChoice, ScChoice1, ScChoice2;
         int SpRepChoice;
@@ -76,30 +67,17 @@ public class MenuPopup{
                                     ScChoice1 = input.nextInt();
 
                                     if(ScChoice1 == 1){
-                                        for(int i = 0; i < rocketbodyObjectsList.size(); i++){
-                                            RocketBody rocketbody = rocketbodyObjectsList.get(i);
-                                            System.out.println(rocketbody);
-                                        }
+                                        scientist.trackRocketBodyInSpace();
                                     }
                                     else if(ScChoice1 == 2){
-                                        for(int i = 0; i < debrisObjectsList.size(); i++){
-                                            Debris debris = debrisObjectsList.get(i);
-                                            System.out.println(debris);
-                                        }
+                                        scientist.trackDebrisInSpace();
                                     }
                                     else if(ScChoice1 == 3){
-                                        for(int i = 0; i < payloadObjectsList.size(); i++){
-                                            Payload payload = payloadObjectsList.get(i);
-                                            System.out.println(payload);
-                                        }
+                                        scientist.trackPayloadInSpace();
                                     }
                                     else if(ScChoice1 == 4){
-                                        for(int i = 0; i < unknownObjectsList.size(); i++){
-                                            Unknown unknown = unknownObjectsList.get(i);
-                                            System.out.println(unknown);
-                                        }
+                                        scientist.trackUnknownInSpace();
                                     }
-
                                 }while(ScChoice1 != 5);
                             break;
 
@@ -116,6 +94,10 @@ public class MenuPopup{
                                     System.out.println("|3. Back");
                             
                                     ScChoice2 = input.nextInt();
+
+                                    if(ScChoice2 == 1){
+                                        scientist.trackObjectsInLEO();
+                                    }
                                 }while(ScChoice2 != 3);
                             break;
                         }

@@ -23,9 +23,10 @@ public class SpaceObject{
     double avg_longtitude;
     String geohash;
     int days_old;
+    int conjunction_count; //added
 
     public SpaceObject(String record_id, String satellite_name, String country, String orbit_type,String object_type,int launch_year,
-                        double longtitude, double avg_longtitude, String geohash, int days_old){
+                        double longtitude, double avg_longtitude, String geohash, int days_old, int conjunction_count){
         this.record_id = record_id;
         this.satellite_name = satellite_name;
         this.country = country;
@@ -36,6 +37,7 @@ public class SpaceObject{
         this.avg_longtitude = avg_longtitude;
         this.geohash = geohash;
         this.days_old = days_old;
+        this.conjunction_count = conjunction_count;
     }
 
     public SpaceObject(String[] row){
@@ -49,11 +51,12 @@ public class SpaceObject{
         this.avg_longtitude = Double.parseDouble(row[9]);
         this.geohash = row[10];
         this.days_old = Integer.parseInt(row[19]);
+        this.conjunction_count = Integer.parseInt(row[20]);
     }
 
     @Override
     public String toString(){
-        return "Record ID: "+record_id + ", Satellite Name: " + satellite_name + ", Country: " + country +  ", Orbit Type: " + orbit_type +", Object Type: " + object_type + ", Launch Year: " + launch_year + ", Longtitude: " + longtitude +", Average Longtitude: " + avg_longtitude +", Geohash: "+ geohash + ", Days Old: " + days_old + "\n";
+        return "Record ID: "+record_id + ", Satellite Name: " + satellite_name + ", Country: " + country +  ", Orbit Type: " + orbit_type +", Object Type: " + object_type + ", Launch Year: " + launch_year + ", Longtitude: " + longtitude +", Average Longtitude: " + avg_longtitude +", Geohash: "+ geohash + ", Days Old: " + days_old + ", Conjunction Count: " + conjunction_count +"\n";
     }
 }
 
