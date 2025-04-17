@@ -21,10 +21,24 @@ public class Scientist implements GeneralMember ,TrackingSystem{
     }
 
     public void trackObjects(int menuOption){
-        System.out.println("Record ID, Satellite Name, Country, Orbit Type, Launch Year, Launch Site, Longitude, Avg. Longitude, Geohash, and Days Old.");
-        switch(menuOption){
-            case 1: 
+        //System.out.println("Record ID, Satellite Name, Country, Orbit Type, Launch Year, Launch Site, Longitude, Avg. Longitude, Geohash, and Days Old.");
+        //switch(menuOption){
+        //    case 1:
+
+        //Edited code for trackObjects method:
+        // Change header to this -> public void trackObjects() throws IOException{
+        LinkedList<String[]> csvlinkedList = CSVFileReader.csvReader();
+        LinkedList<SpaceObject> spaceObject = new LinkedList<>();
+
+        for(int i = 0; i < csvlinkedList.size(); i++){
+            String[] row =  csvlinkedList.get(i);
+            if(row[4].equals("LEO")){
+                spaceObject.add(new SpaceObject(row));
+            }
+        }
+        System.out.println(spaceObject.toString());
     }
+    
     public void assessOrbitStatus(int menuOption){
         if(menuOption == 0){
             System.out.println("Satellites in LEO");
