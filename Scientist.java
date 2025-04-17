@@ -72,21 +72,24 @@ public class Scientist implements GeneralMember ,TrackingSystem{
                 }
 
             }else if(menuOption == 1){
-            //     if (!orbitType.equals("Unknown Orbit Category") && longitude!=0 && daysOld < 15000 && conjunctionCount >= 1){
-            //         System.out.println("The debris is still in orbit.");
-            //     }else if(orbitType.equals"Unknown Orbit Category") && longitude == 0 && daysOld > 15000 && conjunctionCount ==0){
-            //         System.out.println("The debrid is out of orbit.");
-            //     }
-            //     double orbitalDrift = longitude - avgLongitude;
-            //     String debrisRisk;
-            //     if (orbitalDrift > 50){
-            //         debrisRisk = "High";
-            //     }else if(orbitalDrift > 10 && orbitalDrift < 49 ){
-            //         debrisRisk = "Moderate Risk";
-            //     }else{
-            //         debrisRisk = "Low Risk";
-            //     }
-            // }
-    
+                for(int i = 0; i < debrisObjectsList.size(); i++){
+                    Debris debris = debrisObjectsList.get(i);
+                    //System.out.println(debris);
+                    if (!debris.orbit_type.equals("Unknown Orbit Category") && debris.longitude !=0 && debris.days_old < 15000 && debris.conjunction_count >= 1){
+                        System.out.println("The debris is still in orbit.");
+                    }else if(debris.orbit_type.equals"Unknown Orbit Category") && debris.longitude == 0 && debris.days_old > 15000 && debris.conjunction_count ==0){
+                        System.out.println("The debrid is out of orbit.");
+                    }
+                    double orbitalDrift = debris.longitude - debris.avg_longitude;
+                    String debrisRisk;
+                    if (orbitalDrift > 50){
+                        debrisRisk = "High";
+                    }else if(orbitalDrift > 10 && orbitalDrift < 49 ){
+                        debrisRisk = "Moderate Risk";
+                    }else{
+                        debrisRisk = "Low Risk";
+                    }
+                }
+            }
         }
     }
