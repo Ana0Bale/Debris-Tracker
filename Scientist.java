@@ -65,6 +65,7 @@ public class Scientist implements GeneralMember ,TrackingSystem{
     
     //public void assessOrbitStatus(int menuOption){
     public void assessOrbitStatus(int menuOption,LinkedList<LeoObject> LeoObjectsList, LinkedList<Debris> debrisObjectsList){
+            boolean stillInOrbit;
             if(menuOption == 0){
                 for(int i = 0; i < unknownObjectsList.size(); i++){
                     Unknown unknown = unknownObjectsList.get(i);
@@ -77,8 +78,10 @@ public class Scientist implements GeneralMember ,TrackingSystem{
                     //System.out.println(debris);
                     if (!debris.orbit_type.equals("Unknown Orbit Category") && debris.longitude !=0 && debris.days_old < 15000 && debris.conjunction_count >= 1){
                         System.out.println("The debris is still in orbit.");
+                        stillInOrbit = True;
                     }else if(debris.orbit_type.equals"Unknown Orbit Category") && debris.longitude == 0 && debris.days_old > 15000 && debris.conjunction_count ==0){
                         System.out.println("The debrid is out of orbit.");
+                        stillInOrbit = False;
                     }
                     double orbitalDrift = debris.longitude - debris.avg_longitude;
                     String debrisRisk;
