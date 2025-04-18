@@ -132,38 +132,37 @@ public class Scientist{ //implements GeneralMember ,TrackingSystem{
         }
         myWriter.close();
 
-        String inputFile = "rso_metrics.csv";
-        String outputFile = "rso_metrics_modified.csv";
-        String newColumnHeader = "NewColumn";
-        String newColumnValue = "DefaultValue";
+        // String inputFile = "rso_metrics.csv";
+        // String outputFile = "rso_metrics_modified.csv";
+        // String newColumnHeader = "NewColumn";
+        // String newColumnValue = "DefaultValue";
 
-        try (BufferedReader br = new BufferedReader(new FileReader(inputFile));
-             PrintWriter pw = new PrintWriter(new FileWriter(outputFile))) {
+        // try (BufferedReader br = new BufferedReader(new FileReader(inputFile));
+        //      PrintWriter pw = new PrintWriter(new FileWriter(outputFile))) {
 
-            String line;
-            boolean isFirstLine = true;
+        //     String line;
+        //     boolean isFirstLine = true;
 
-            while ((line = br.readLine()) != null) {
-                // Add new column header
-                if (isFirstLine) {
-                    pw.println(line + ",still_in_orbit");
-                    isFirstLine = false;
-                }else{
-                    String[] columns = line.split(",");
+        //     while ((line = br.readLine()) != null) {
+        //         // Add new column header
+        //         if (isFirstLine) {
+        //             pw.println(line + ",still_in_orbit");
+        //             isFirstLine = false;
+        //         }else{
+        //             String[] columns = line.split(",");
                     
-                    if (columns[0].equals("SomeValue")) {
-                        pw.println(line + "," + "SpecialValue");
-                    } else {
-                        pw.println(line + ",");  // Empty value
-                    }
-                }
+        //             if (columns[0].equals("SomeValue")) {
+        //                 pw.println(line + "," + "SpecialValue");
+        //             } else {
+        //                 pw.println(line + ",");
+        //             }
+        //         }
 
-            }
+        //     }
 
-            System.out.println("Column added successfully.");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        // } catch (IOException e) {
+        //     e.printStackTrace();
+        // }
         
     }
 }
