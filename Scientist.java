@@ -1,5 +1,6 @@
 package cs3331System;
 
+import java.util.HashMap;
 import java.io.IOException;
 import java.util.LinkedList;
 
@@ -81,31 +82,88 @@ public class Scientist{ //implements GeneralMember ,TrackingSystem{
     public void assessOrbitStatus() throws IOException{
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
         LinkedList<Debris> debrisObjectsList = Debris.debrisObjectInformation(objectsList);
+        FileWriter myWriter = new FileWriter("InOrbitFile.txt",true);
 
-        boolean stillInOrbit;
+        Debris[] inOrbitDebris = new Debris[debrisObjectList.size()];
+        int inOrbitCount = 0;
+        Debris[] outOfOrbitDebris = new Debris[debrisObjectList.size()];
+        int outOfOrbitCount = 0;
+
+        HashMap<String, Debris> inOrbitMap = new HashMap<>();
+        HashMap<String, Debris> debrisRiskMap = new HashMap<>();
+        
+        String stillInOrbit;
     
         for(int i = 0; i < debrisObjectsList.size(); i++){
             Debris debris = debrisObjectsList.get(i);
             //System.out.println(debris);
             if (!debris.orbit_type.equals("Unknown Orbit Category") && debris.longtitude !=0 && debris.days_old < 15000 && debris.conjunction_count >= 1){ //days_old = conjunction_count
-                stillInOrbit = true;
-                System.out.println(stillInOrbit + ": The debris is still in orbit.");
+                stillInOrbit = "TRUE";
+                inOrbitDebris[inOrbitCount] = debris;
+                inOrbitCount++;
+
             }else if(debris.orbit_type.equals("Unknown Orbit Category") && debris.longtitude == 0 && debris.days_old > 15000 && debris.conjunction_count ==0){
                 System.out.println("The debrid is out of orbit.");
-                stillInOrbit = false;
+                stillInOrbit = "FALSE;
+                outOfOrbitDebris[outOfOrbitCount] = debris;
+                outOfOrbitCount++;
             }
+            inOrbitMap.put(debris.record_id, stillInOrbit);
 
             double orbitalDrift = debris.longtitude - debris.avg_longtitude;
             String debrisRisk;
 
             if (orbitalDrift > 50){
-                debrisRisk = "High";
+                debrisRisk = "HIGH";
             }else if(orbitalDrift > 10 && orbitalDrift < 49 ){
-                debrisRisk = "Moderate Risk";
+                debrisRisk = "MODERATE";
             }else{
-                debrisRisk = "Low Risk";
+                debrisRisk = "LOW";
             }
-            System.out.println(debrisRisk);
-        }       
+            //System.out.println(debrisRisk);
+            debrisRiskMap.put(debris.record_id, debrisRisk);
+        }   
+        //write to text file
+        myWriter.write("In Orbit debris count: "+ inOrbitDebrisCount +"\n");
+        myWriter.write("Exited debris count: "+ outOfOrbitDebrisCount +"\n");
+        myWriter.write("Exited debris information: \n");
+        for(int i = 0; i < outOfOrbitDebris.length; i++){
+            myWriter.write("["+ i+1 + "]"+ outOfOrbitDebris[i] + "\n");
+        }
+        myWriter.close();
+
+        String inputFile = "rso_metrics.csv";
+        String outputFile = "rso_metrics_modified.csv";
+        String newColumnHeader = "NewColumn";
+        String newColumnValue = "DefaultValue";
+
+        try (BufferedReader br = new BufferedReader(new FileReader(inputFile));
+             PrintWriter pw = new PrintWriter(new FileWriter(outputFile))) {
+
+            String line;
+            boolean isFirstLine = true;
+
+            while ((line = br.readLine()) != null) {
+                // Add new column header
+                if (isFirstLine) {
+                    pw.println(line + ",still_in_orbit");
+                    isFirstLine = false;
+                }else{
+                    String[] columns = line.split(",");
+                    
+                    if (columns[0].equals("SomeValue")) {
+                        pw.println(line + "," + "SpecialValue");
+                    } else {
+                        pw.println(line + ",");  // Empty value
+                    }
+                }
+
+            }
+
+            System.out.println("Column added successfully.");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        
     }
 }
