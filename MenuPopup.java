@@ -98,6 +98,9 @@ public class MenuPopup{
                                     if(ScChoice2 == 1){
                                         scientist.trackObjectsInLEO();
                                     }
+                                    if(ScChoice2 == 2){
+                                        scientist.assessOrbitStatus();
+                                    }
                                 }while(ScChoice2 != 3);
                             break;
                         }
