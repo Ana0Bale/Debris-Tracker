@@ -89,8 +89,8 @@ public class Scientist{ //implements GeneralMember ,TrackingSystem{
         Debris[] outOfOrbitDebris = new Debris[debrisObjectList.size()];
         int outOfOrbitCount = 0;
 
-        HashMap<String, Debris> inOrbitMap = new HashMap<>();
-        HashMap<String, Debris> debrisRiskMap = new HashMap<>();
+        String[] stillInOrbit = new String[debrisObjectList.size()];
+        String[] debrisRiskArr = new String[debrisObjectList.size()];
         
         String stillInOrbit;
     
@@ -108,7 +108,8 @@ public class Scientist{ //implements GeneralMember ,TrackingSystem{
                 outOfOrbitDebris[outOfOrbitCount] = debris;
                 outOfOrbitCount++;
             }
-            inOrbitMap.put(debris.record_id, stillInOrbit);
+            stillInOrbit[i]=stillInOrbit;
+
 
             double orbitalDrift = debris.longtitude - debris.avg_longtitude;
             String debrisRisk;
@@ -120,8 +121,9 @@ public class Scientist{ //implements GeneralMember ,TrackingSystem{
             }else{
                 debrisRisk = "LOW";
             }
+            debrisRiskArr[i]=debrisRisk;
             //System.out.println(debrisRisk);
-            debrisRiskMap.put(debris.record_id, debrisRisk);
+
         }   
         //write to text file
         myWriter.write("In Orbit debris count: "+ inOrbitDebrisCount +"\n");
@@ -132,37 +134,50 @@ public class Scientist{ //implements GeneralMember ,TrackingSystem{
         }
         myWriter.close();
 
-        // String inputFile = "rso_metrics.csv";
-        // String outputFile = "rso_metrics_modified.csv";
-        // String newColumnHeader = "NewColumn";
-        // String newColumnValue = "DefaultValue";
+        String inputFile = "rso_metrics.csv";
+        String outputFile = "rso_metrics_modified.csv";
 
-        // try (BufferedReader br = new BufferedReader(new FileReader(inputFile));
-        //      PrintWriter pw = new PrintWriter(new FileWriter(outputFile))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(inputFile));
+            int counter = 0;
+            PrintWriter pw = new PrintWriter(new FileWriter(outputFile))) {
 
-        //     String line;
-        //     boolean isFirstLine = true;
+            boolean isFirstLine = true;
 
-        //     while ((line = br.readLine()) != null) {
-        //         // Add new column header
-        //         if (isFirstLine) {
-        //             pw.println(line + ",still_in_orbit");
-        //             isFirstLine = false;
-        //         }else{
-        //             String[] columns = line.split(",");
-                    
-        //             if (columns[0].equals("SomeValue")) {
-        //                 pw.println(line + "," + "SpecialValue");
-        //             } else {
-        //                 pw.println(line + ",");
-        //             }
-        //         }
+            while ((line = br.readLine()) != null) {
+                // Add new column header
+                if (isFirstLine) {
+                    pw.println(line + ",still_in_orbit");
+                    isFirstLine = false;
+                }else{
+                    pw.println(line + "," + stillInOrbit[i]);
+                }
+            }
 
-        //     }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        String inputFile = "rso_metrics.csv";
+        String outputFile = "rso_metrics_modified.csv";
 
-        // } catch (IOException e) {
-        //     e.printStackTrace();
-        // }
+        try (BufferedReader br = new BufferedReader(new FileReader(inputFile));
+            int counter = 0;
+            PrintWriter pw = new PrintWriter(new FileWriter(outputFile))) {
+
+            boolean isFirstLine = true;
+
+            while ((line = br.readLine()) != null) {
+                // Add new column header
+                if (isFirstLine) {
+                    pw.println(line + ",risk_level");
+                    isFirstLine = false;
+                }else{
+                    pw.println(line + "," + debrisRiskArr[i]);
+                }
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         
     }
 }
