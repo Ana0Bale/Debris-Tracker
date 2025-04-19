@@ -1,10 +1,26 @@
 package cs3331System;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.util.HashMap;
 import java.io.IOException;
 import java.util.LinkedList;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
-public class Scientist{ //implements GeneralMember ,TrackingSystem{
+interface TrackingSystem{
+    public void trackRocketBodyInSpace() throws IOException;
+    public void trackDebrisInSpace() throws IOException;
+    public void trackPayloadInSpace() throws IOException;
+    public void trackUnknownInSpace() throws IOException;
+    public void trackObjectsInLEO() throws IOException;
+    public void assessOrbitStatus() throws IOException;
+
+}
+
+public class Scientist implements GeneralMember ,TrackingSystem{ 
     public String name;
     public String department;
 
@@ -26,7 +42,15 @@ public class Scientist{ //implements GeneralMember ,TrackingSystem{
         return this.department;
     }
 
+    public static String currentDatetime(){
+        DateTimeFormatter datetimeFormat = DateTimeFormatter.ofPattern("[yyyy-MM-dd HH:mm:ss]");
+        String dateAndTime = LocalDateTime.now().format(datetimeFormat);
+        return dateAndTime;
+    
+    }
+
     public void trackRocketBodyInSpace() throws IOException{
+        FileWriter myWriter = new FileWriter("LogFile.txt",true);
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
         LinkedList<RocketBody> rocketbodyObjectsList = RocketBody.rocketbodyObjectInformation(objectsList);
         
@@ -34,9 +58,13 @@ public class Scientist{ //implements GeneralMember ,TrackingSystem{
             RocketBody rocketbody = rocketbodyObjectsList.get(i);
             System.out.println(rocketbody);
         }
+        String dateAndTime = currentDatetime();
+        myWriter.write("["+dateAndTime+"] Scientist queried all RocketBody.\n");
+        myWriter.close();
     }
 
     public void trackDebrisInSpace() throws IOException{
+        FileWriter myWriter = new FileWriter("LogFile.txt",true);
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
         LinkedList<Debris> debrisObjectsList = Debris.debrisObjectInformation(objectsList);
     
@@ -44,9 +72,13 @@ public class Scientist{ //implements GeneralMember ,TrackingSystem{
             Debris debris = debrisObjectsList.get(i);
             System.out.println(debris);
         }
+        String dateAndTime = currentDatetime();
+        myWriter.write("["+dateAndTime+"] Scientist queried all Debris.\n");
+        myWriter.close();
     }
 
     public void trackPayloadInSpace() throws IOException{
+        FileWriter myWriter = new FileWriter("LogFile.txt",true);
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
         LinkedList<Payload> payloadObjectsList = Payload.payloadObjectInformation(objectsList);
         //LinkedList<Unknown> unknownObjectsList = Unknown.unknownObjectInformation(objectsList);
@@ -54,9 +86,13 @@ public class Scientist{ //implements GeneralMember ,TrackingSystem{
             Payload payload = payloadObjectsList.get(i);
             System.out.println(payload);
         }
+        String dateAndTime = currentDatetime();
+        myWriter.write("["+dateAndTime+"] Scientist queried all Payload.\n");
+        myWriter.close();
     }
 
     public void trackUnknownInSpace() throws IOException{
+        FileWriter myWriter = new FileWriter("LogFile.txt",true);
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
         LinkedList<Unknown> unknownObjectsList = Unknown.unknownObjectInformation(objectsList);
 
@@ -64,9 +100,13 @@ public class Scientist{ //implements GeneralMember ,TrackingSystem{
             Unknown unknown = unknownObjectsList.get(i);
             System.out.println(unknown);
         }
+        String dateAndTime = currentDatetime();
+        myWriter.write("["+dateAndTime+"] Scientist queried all Unknown.\n");
+        myWriter.close();
     }
 
     public void trackObjectsInLEO() throws IOException{
+        FileWriter myWriter = new FileWriter("LogFile.txt",true);
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
         LinkedList<SpaceObject> spaceObject = new LinkedList<>();
 
@@ -77,39 +117,42 @@ public class Scientist{ //implements GeneralMember ,TrackingSystem{
             }
         }
         System.out.println(spaceObject.toString());
+        String dateAndTime = currentDatetime();
+        myWriter.write("["+dateAndTime+"] Scientist queried all objects in LEO.\n");
+        myWriter.close();
     }
     
     public void assessOrbitStatus() throws IOException{
+        FileWriter myWriter = new FileWriter("LogFile.txt",true);
+        String dateAndTime = currentDatetime();
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
         LinkedList<Debris> debrisObjectsList = Debris.debrisObjectInformation(objectsList);
-        FileWriter myWriter = new FileWriter("InOrbitFile.txt",true);
+        FileWriter writer = new FileWriter("InOrbitFile.txt",true);
 
-        Debris[] inOrbitDebris = new Debris[debrisObjectList.size()];
+        Debris[] inOrbitDebris = new Debris[debrisObjectsList.size()];
         int inOrbitCount = 0;
-        Debris[] outOfOrbitDebris = new Debris[debrisObjectList.size()];
+        Debris[] outOfOrbitDebris = new Debris[debrisObjectsList.size()];
         int outOfOrbitCount = 0;
 
-        String[] stillInOrbit = new String[debrisObjectList.size()];
-        String[] debrisRiskArr = new String[debrisObjectList.size()];
+        String[] stillInOrbitArr = new String[debrisObjectsList.size()];
+        String[] debrisRiskArr = new String[debrisObjectsList.size()];
         
-        String stillInOrbit;
+        String stillInOrbit = "";
     
         for(int i = 0; i < debrisObjectsList.size(); i++){
             Debris debris = debrisObjectsList.get(i);
-            //System.out.println(debris);
-            if (!debris.orbit_type.equals("Unknown Orbit Category") && debris.longtitude !=0 && debris.days_old < 15000 && debris.conjunction_count >= 1){ //days_old = conjunction_count
+            String debrisOrbitType = debris.orbit_type;
+            if (!(debrisOrbitType.equals("Unknown Orbit Category")) && debris.longtitude !=0 && debris.days_old < 15000 && debris.conjunction_count >= 1){
                 stillInOrbit = "TRUE";
                 inOrbitDebris[inOrbitCount] = debris;
                 inOrbitCount++;
 
-            }else if(debris.orbit_type.equals("Unknown Orbit Category") && debris.longtitude == 0 && debris.days_old > 15000 && debris.conjunction_count ==0){
-                System.out.println("The debrid is out of orbit.");
-                stillInOrbit = "FALSE;
+            }else if(debrisOrbitType.equals("Unknown Orbit Category") && debris.longtitude == 0 && debris.days_old > 15000 && debris.conjunction_count ==0){
+                stillInOrbit = "FALSE";
                 outOfOrbitDebris[outOfOrbitCount] = debris;
                 outOfOrbitCount++;
             }
-            stillInOrbit[i]=stillInOrbit;
-
+            stillInOrbitArr[i]=stillInOrbit;
 
             double orbitalDrift = debris.longtitude - debris.avg_longtitude;
             String debrisRisk;
@@ -122,62 +165,64 @@ public class Scientist{ //implements GeneralMember ,TrackingSystem{
                 debrisRisk = "LOW";
             }
             debrisRiskArr[i]=debrisRisk;
-            //System.out.println(debrisRisk);
 
         }   
         //write to text file
-        myWriter.write("In Orbit debris count: "+ inOrbitDebrisCount +"\n");
-        myWriter.write("Exited debris count: "+ outOfOrbitDebrisCount +"\n");
-        myWriter.write("Exited debris information: \n");
-        for(int i = 0; i < outOfOrbitDebris.length; i++){
-            myWriter.write("["+ i+1 + "]"+ outOfOrbitDebris[i] + "\n");
+        writer.write("In Orbit debris count: "+ inOrbitCount +"\n");
+        writer.write("Exited debris count: "+ outOfOrbitCount +"\n");
+        writer.write("Exited debris information: \n");
+        if(outOfOrbitCount == 0){
+            writer.write("There is no current record of out of orbit debris.\n");
+        }else{
+            for(int i = 0; i < outOfOrbitDebris.length; i++){
+                if(outOfOrbitDebris[i]!=null){
+                    writer.write("["+ i+1 + "]"+ outOfOrbitDebris[i] + "\n");
+                }
+            }
         }
+        writer.close();
+
+        String inputFile = "rso_metrics.csv";
+        String outputFile = "rso_metrics_modified.csv";
+
+        try (BufferedReader br = new BufferedReader(new FileReader(inputFile))){
+            String line;
+            int counter = 0;
+            PrintWriter pw = new PrintWriter(new FileWriter(outputFile));
+
+            boolean isFirstLine = true;
+
+            while ((line = br.readLine()) != null) {
+                // Add new column header
+                if (isFirstLine) {
+                    pw.println(line + ",still_in_orbit,risk_level");
+                    isFirstLine = false;
+                }else{
+                    // Split the line into columns
+                    String[] columns = line.split(",");
+                    
+                    // Check if column 5 (index 4) equals "DEBRIS" - adjust index if needed
+                    if (columns[5].equals("DEBRIS")) {
+                        pw.println(line + "," + stillInOrbitArr[counter]+","+debrisRiskArr[counter]);
+                        counter++;
+                    } else {
+                        // Write the line without adding the still_in_orbit value
+                        pw.println(line);
+                    }
+                    
+                }
+            }
+            pw.close();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        myWriter.write("["+dateAndTime+"] Scientist assessed orbit status of all debris.\n");
+        myWriter.write("["+dateAndTime+"]"+inOrbitCount+" debris objects are still in orbit.\n");
+        myWriter.write("["+dateAndTime+"]"+outOfOrbitCount+" debris objects have exited their orbit.\n");
+        myWriter.write("["+dateAndTime+"] Scientist assessed orbital drift risk all debris.\n");
         myWriter.close();
 
-        String inputFile = "rso_metrics.csv";
-        String outputFile = "rso_metrics_modified.csv";
-
-        try (BufferedReader br = new BufferedReader(new FileReader(inputFile));
-            int counter = 0;
-            PrintWriter pw = new PrintWriter(new FileWriter(outputFile))) {
-
-            boolean isFirstLine = true;
-
-            while ((line = br.readLine()) != null) {
-                // Add new column header
-                if (isFirstLine) {
-                    pw.println(line + ",still_in_orbit");
-                    isFirstLine = false;
-                }else{
-                    pw.println(line + "," + stillInOrbit[i]);
-                }
-            }
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        String inputFile = "rso_metrics.csv";
-        String outputFile = "rso_metrics_modified.csv";
-
-        try (BufferedReader br = new BufferedReader(new FileReader(inputFile));
-            int counter = 0;
-            PrintWriter pw = new PrintWriter(new FileWriter(outputFile))) {
-
-            boolean isFirstLine = true;
-
-            while ((line = br.readLine()) != null) {
-                // Add new column header
-                if (isFirstLine) {
-                    pw.println(line + ",risk_level");
-                    isFirstLine = false;
-                }else{
-                    pw.println(line + "," + debrisRiskArr[i]);
-                }
-            }
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        
     }
 }
