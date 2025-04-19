@@ -1,4 +1,3 @@
-
 [2025-04-19 14:28:48] Scientist queried all RocketBody.
 [2025-04-19 14:28:49] Scientist queried all Debris.
 [2025-04-19 14:28:50] Scientist queried all Payload.
