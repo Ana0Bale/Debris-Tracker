@@ -1,0 +1,10 @@
+
+[2025-04-19 14:28:48] Scientist queried all RocketBody.
+[2025-04-19 14:28:49] Scientist queried all Debris.
+[2025-04-19 14:28:50] Scientist queried all Payload.
+[2025-04-19 14:28:51] Scientist queried all Unknown.
+[2025-04-19 14:28:55] Scientist queried all objects in LEO.
+[2025-04-19 14:28:56] Scientist assessed orbit status of all debris.
+[2025-04-19 14:28:56]0 debris objects are still in orbit.
+[2025-04-19 14:28:56]0 debris objects have exited their orbit.
+[2025-04-19 14:28:56] Scientist assessed orbital drift risk all debris.
