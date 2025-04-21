@@ -14,11 +14,18 @@ import java.time.format.DateTimeFormatter;
  * This interface is a blueprint with all methods needed to track space objects and assess debris orbits.
     @author Mia Villela */
 interface TrackingSystem{
+    /** Provides the information of all RocketBody. */
     public void trackRocketBodyInSpace() throws IOException;
+    /** Provides the information of all Debris. */
     public void trackDebrisInSpace() throws IOException;
+    /** Provides the information of all Payload. */
     public void trackPayloadInSpace() throws IOException;
+    /** Provides the information of all Unknown objects. */
     public void trackUnknownInSpace() throws IOException;
+    /** Provides the information of all space objects in LEO. */
     public void trackObjectsInLEO() throws IOException;
+    /** Determines which Debris is still in orbit and have which have exited the orbit. The information is written to a text file. Orbital drift of all debris is also calculated.
+     * Orbit status and orbital drift risk are added with two new columsn to the rso_metrics CSV file. */
     public void assessOrbitStatus() throws IOException;
 }
 
