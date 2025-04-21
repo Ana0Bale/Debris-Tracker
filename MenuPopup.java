@@ -9,7 +9,11 @@ import java.io.IOException;
 //import java.util.ArrayList;
 import java.util.Scanner;
 
+/** 
+ * This class serves as an interactive menu that provides the relevant functionality for a Scientist, Administrator, PolicyMaker, SpaceRepresentative.
+ * @author Anali Bailey */
 public class MenuPopup{
+    /** Outputs a menu with multiple options for the user and takes in user input to provide the information according to their requests. */
     public void printMenu() throws IOException{ //throws IOException{} FOR FILE READER
         Scanner input = new Scanner(System.in);
         Scientist scientist = new Scientist(null, null);
