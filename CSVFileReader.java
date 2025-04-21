@@ -6,8 +6,15 @@ import java.io.FileReader;
 //import java.util.ArrayLinkedList;
 import java.util.LinkedList;
 
+/** 
+ * This class reads the CSV file named rso_metrics and creates a linked list holding each line of the file that will be accessed in other classes.
+ * @author Anali Bailey. */
 public class CSVFileReader{
+    /** The filepath or file read in this class. */
     public static String filePath = "C:/Users/baile/OneDrive/CS3331/rso_metrics.csv"; 
+
+    /** Creates and returns a linked list containing each line of the CSV file.
+     * @return the linked list with all objects' data. */
     public static LinkedList <String[]> csvReader() throws IOException{
         //return SpaceObject;
         LinkedList<String[]> objectsList = new LinkedList<>(); 
