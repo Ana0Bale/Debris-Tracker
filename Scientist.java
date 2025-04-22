@@ -263,7 +263,7 @@ public class Scientist implements GeneralMember ,TrackingSystem{
         } catch (IOException e) {
             e.printStackTrace();
         }
-
+        System.out.println("Orbit status and orbital drift of the debris have been added to their respective documents.\n");
         myWriter.write("["+dateAndTime+"] Scientist assessed orbit status of all debris.\n");
         myWriter.write("["+dateAndTime+"] "+inOrbitCount+" debris objects are still in orbit.\n");
         myWriter.write("["+dateAndTime+"] "+outOfOrbitCount+" debris objects have exited their orbit.\n");
