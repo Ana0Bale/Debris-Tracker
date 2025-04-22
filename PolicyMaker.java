@@ -55,10 +55,12 @@ class PolicyMaker implements GeneralMember, DebrisImpactReport, RiskLevel{
     public String getDepartment(){
         return this.department;
     }
+    /** Generates an impact report. */
     public void generateImpactReport() throws IOException{
         System.out.println("Debris impact report generated.");
     }
 
+    /** Provides assess risk levels. */
     public void generateRiskLevel() throws IOException{
         System.out.println("Risk levels were assessed.");
     }
