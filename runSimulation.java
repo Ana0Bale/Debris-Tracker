@@ -3,7 +3,7 @@ package cs3331System;
 import java.io.IOException;
 
 /** This class serves as the "core" to the program since it's where the main method is; all functionalities are run here
- * @author
+ * @author Anali Bailey
  * @version 1.0 */
 public class runSimulation{
     /** Accesses and displays the main menu which ultimately allows the user to use all assets of what the program is
