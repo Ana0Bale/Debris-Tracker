@@ -3,20 +3,20 @@ package cs3331System;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.FileReader;
-//import java.util.ArrayLinkedList;
 import java.util.LinkedList;
 
-/** 
- * This class reads the CSV file named rso_metrics and creates a linked list holding each line of the file that will be accessed in other classes.
- * @author Anali Bailey. */
+/** This class is in charge of interpreting the data within a csv file 
+ * @author
+ * @version 1.0 */
 public class CSVFileReader{
-    /** The filepath or file read in this class. */
+    /** The file path of where the csv file is located */
     public static String filePath = "C:/Users/baile/OneDrive/CS3331/rso_metrics.csv"; 
-
-    /** Creates and returns a linked list containing each line of the CSV file.
-     * @return the linked list with all objects' data. */
+    /** Interprets the data within a csv file by reading it, ignoring the first row, and storing every row within a LinkedList of String Array
+     * @return  a loaded LinkedList of the data in the csv without including the first row
+     * @throws IOException to handle any errors occuring whiling reading or accessing the file 
+     */
     public static LinkedList <String[]> csvReader() throws IOException{
-        //return SpaceObject;
+    
         LinkedList<String[]> objectsList = new LinkedList<>(); 
         //String filePath = "C:/Users/baile/OneDrive/CS3331/rso_metrics.csv";
         BufferedReader br = new BufferedReader(new FileReader(filePath));

@@ -1,17 +1,15 @@
 package cs3331System;
 
 import java.io.IOException;
-//import java.util.Arrays;
-//import java.util.LinkedList;
 
+/** This class serves as the "core" to the program since it's where the main method is; all functionalities are run here
+ * @author
+ * @version 1.0 */
 public class runSimulation{
+    /** Accesses and displays the main menu which ultimately allows the user to use all assets of what the program is
+     * @param args command line argument array
+     * @throws IOException handles any possible errors from user input or other classses */
     public static void main(String [] args) throws IOException{
-        //LinkedList<String[]> objectsList = CSVFileReader.csvReader();
-        //LinkedList<RocketBody> rocketbodyObjectsList = RocketBody.rocketbodyObjectInformation(objectsList);
-        //LinkedList<Debris> debrisObjectsList = Debris.debrisObjectInformation(objectsList);
-        //LinkedList<Payload> payloadObjectsList = Payload.payloadObjectInformation(objectsList);
-        //LinkedList<Unknown> unknownObjectsList = Unknown.unknownObjectInformation(objectsList);
-
 
         MenuPopup menu = new MenuPopup();
         menu.printMenu();

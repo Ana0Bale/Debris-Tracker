@@ -1,20 +1,15 @@
 package cs3331System;
 
 import java.io.IOException;
-//import java.util.LinkedList;
-//import java.io.BufferedReader;
-//import java.io.FileNotFoundException;
-//import java.io.FileReader;
-//import java.io.IOException;
-//import java.util.ArrayList;
 import java.util.Scanner;
 
-/** 
- * This class serves as an interactive menu that provides the relevant functionality for a Scientist, Administrator, PolicyMaker, SpaceRepresentative.
- * @author Anali Bailey */
+/** This class is in charge of displaying a user-friendly, interactive menu that displays the programs functionality and options
+ * @author
+ * @version 1.0 */
 public class MenuPopup{
-    /** Outputs a menu with multiple options for the user and takes in user input to provide the information according to their requests. */
-    public void printMenu() throws IOException{ //throws IOException{} FOR FILE READER
+    /** Prints out a series of menus based off of user-input and retrieves necessary information from specific classes
+     * @throws IOException to catch any possible errors from interpreting data from the user or other classes */
+    public void printMenu() throws IOException{ 
         Scanner input = new Scanner(System.in);
         Scientist scientist = new Scientist(null, null);
         int mainMenuChoice;
@@ -101,9 +96,6 @@ public class MenuPopup{
 
                                     if(ScChoice2 == 1){
                                         scientist.trackObjectsInLEO();
-                                    }
-                                    if(ScChoice2 == 2){
-                                        scientist.assessOrbitStatus();
                                     }
                                 }while(ScChoice2 != 3);
                             break;
