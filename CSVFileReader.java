@@ -6,7 +6,7 @@ import java.io.FileReader;
 import java.util.LinkedList;
 
 /** This class is in charge of interpreting the data within a csv file 
- * @author
+ * @author Anali Bailey
  * @version 1.0 */
 public class CSVFileReader{
     /** The file path of where the csv file is located */
