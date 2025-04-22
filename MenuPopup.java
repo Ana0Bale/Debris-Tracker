@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.Scanner;
 
 /** This class is in charge of displaying a user-friendly, interactive menu that displays the programs functionality and options
- * @author
+ * @author Anali Bailey
  * @version 1.0 */
 public class MenuPopup{
     /** Prints out a series of menus based off of user-input and retrieves necessary information from specific classes
