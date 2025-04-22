@@ -265,8 +265,8 @@ public class Scientist implements GeneralMember ,TrackingSystem{
         }
 
         myWriter.write("["+dateAndTime+"] Scientist assessed orbit status of all debris.\n");
-        myWriter.write("["+dateAndTime+"]"+inOrbitCount+" debris objects are still in orbit.\n");
-        myWriter.write("["+dateAndTime+"]"+outOfOrbitCount+" debris objects have exited their orbit.\n");
+        myWriter.write("["+dateAndTime+"] "+inOrbitCount+" debris objects are still in orbit.\n");
+        myWriter.write("["+dateAndTime+"] "+outOfOrbitCount+" debris objects have exited their orbit.\n");
         myWriter.write("["+dateAndTime+"] Scientist assessed orbital drift risk all debris.\n");
         myWriter.close();
 
