@@ -1,7 +1,8 @@
+package cs3331System;
+
 /**
  *This class handles the Administrator objects by implementing the GeneralMember interface.
  *@author Mia Villela */
-  
 class Administrator implements GeneralMember{
     /** The name of the administrator. */
     public String name;

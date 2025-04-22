@@ -9,6 +9,10 @@ import java.util.LinkedList;
  * @author Anali Bailey
  * @version 1.0 */
 public class CSVFileReader{
+    /** Constructor for CSVFileReader */
+    public CSVFileReader(){
+
+    }
     /** The file path of where the csv file is located */
     public static String filePath = "C:/Users/baile/OneDrive/CS3331/rso_metrics.csv"; 
     /** Interprets the data within a csv file by reading it, ignoring the first row, and storing every row within a LinkedList of String Array

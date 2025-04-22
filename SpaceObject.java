@@ -81,9 +81,9 @@ public class SpaceObject{
 }
 
 /** This class represents the space object labeled "Debris" and inherits all attributes of SpaceObject class
-* @author Anali Bailey
-* @version 1.0
-*/
+ * @author Anali Bailey
+ * @version 1.0
+ */
 class Debris extends SpaceObject{
     /** This is a constructor for Debris that calls the overriden constructor from SpaceObject
      * @param row A type of String Array that sets the retrieves the data from said "location", the value in parenthesis, in the csv */
@@ -106,9 +106,9 @@ class Debris extends SpaceObject{
     }
 }
 
-/** This class represents the space object labeled "Rocket Body" and inherits all attributes of SpaceObject class
-* @author Anali Bailey
-* @version 1.0
+/** This class represents the space object labeled "Rocket Body" and inherits all attributes of SpaceObject class 
+ * @author Anali Bailey
+ * @version 1.0
 */
 class RocketBody extends SpaceObject{
     /** This is a constructor for RocketBody that calls the overriden constructor from SpaceObject
@@ -132,9 +132,9 @@ class RocketBody extends SpaceObject{
     }
 }
 
-/** This class represents the space object labeled "Payload" and inherits all attributes of SpaceObject class
-* @author Anali Bailey
-* @version 1.0
+/** This class represents the space object labeled "Payload" and inherits all attributes of SpaceObject class 
+ * @author Anali Bailey
+ * @version 1.0
 */
 class Payload extends SpaceObject{
     /** This is a constructor for Payload that calls the overriden constructor from SpaceObject
@@ -158,9 +158,9 @@ class Payload extends SpaceObject{
     }
 }
 
-/** This class represents the space object labeled "Unknown" and inherits all attributes of SpaceObject class
-* @author Anali Bailey
-* @version 1.0
+/** This class represents the space object labeled "Unknown" and inherits all attributes of SpaceObject class 
+ * @author Anali Bailey
+ * @version 1.0
 */
 class Unknown extends SpaceObject{
     /** This is a constructor for Unknown that calls the overriden constructor from SpaceObject

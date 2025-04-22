@@ -1,3 +1,5 @@
+package cs3331System;
+
 import java.io.IOException;
 /** This interface provides a method for the generation of a debris impact report for the SpaceRepresentative.
  * @author Mia Villela */

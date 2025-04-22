@@ -1,3 +1,5 @@
+package cs3331System;
+
 import java.io.IOException;
 /** 
  * This interface serves as a blueprint for all possible functionalities that contribute the mission control of the Space Operations System.

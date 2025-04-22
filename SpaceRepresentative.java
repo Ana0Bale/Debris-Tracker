@@ -1,3 +1,5 @@
+package cs3331System;
+
 import java.io.IOException;
 /** Enable the SpaceRepresentative to analyze long-term impact. */
 interface ImpactAnalysis{
@@ -36,7 +38,7 @@ public class SpaceRepresentative implements GeneralMember, ImpactAnalysis, Debri
     }
     
     /** Sets the department the SpaceRepresentative belongs to.
-     *  @param The SpaceRepresentative's department. */
+     *  @param departmentIn SpaceRepresentative's department. */
     public void setDepartment(String departmentIn){
         this.department = departmentIn;
     }

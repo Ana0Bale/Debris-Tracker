@@ -7,6 +7,10 @@ import java.util.Scanner;
  * @author Anali Bailey
  * @version 1.0 */
 public class MenuPopup{
+    /** Constructor for MenuPopup */
+    public MenuPopup(){
+
+    }
     /** Prints out a series of menus based off of user-input and retrieves necessary information from specific classes
      * @throws IOException to catch any possible errors from interpreting data from the user or other classes */
     public void printMenu() throws IOException{ 

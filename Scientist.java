@@ -2,7 +2,7 @@ package cs3331System;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
-import java.util.HashMap;
+//import java.util.HashMap;
 import java.io.IOException;
 import java.util.LinkedList;
 import java.io.FileWriter;
@@ -37,13 +37,16 @@ interface TrackingSystem{
 public class Scientist implements GeneralMember ,TrackingSystem{ 
     /** The name of the scientist. */
     public String name;
-    /* The department the scientist belongs to.*/
+    /** The department the scientist belongs to.*/
     public String department;
 
     /** Constructs the scientist. */
     Scientist(){};
 
-    /** Contructs the scientist with a name and department. */
+    /** Contructs the scientist with a name and department.
+     * @param nameIn the name of the Scientist
+     * @param deptIn the department Scientist is in
+     */
     public Scientist(String nameIn, String deptIn){
         this.name = nameIn;
         this.department = deptIn;
@@ -57,7 +60,7 @@ public class Scientist implements GeneralMember ,TrackingSystem{
     }
 
     /** Sets the department the scientist belongs to.
-     *  @param The scientist's department. */
+     *  @param departmentIn scientist's department. */
     public void setDepartment(String departmentIn){
         this.department = departmentIn;
     }

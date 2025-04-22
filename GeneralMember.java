@@ -1,3 +1,5 @@
+package cs3331System;
+
 /* This interface serves as a blueprint for all actor classes including the Administrator, Scientist, PolicyMaker, and SpaceRepresentative. */
 interface GeneralMember{
     /** 

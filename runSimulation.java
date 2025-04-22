@@ -6,6 +6,10 @@ import java.io.IOException;
  * @author Anali Bailey
  * @version 1.0 */
 public class runSimulation{
+    /** constructor for runSimulation */
+    public runSimulation(){
+
+    }
     /** Accesses and displays the main menu which ultimately allows the user to use all assets of what the program is
      * @param args command line argument array
      * @throws IOException handles any possible errors from user input or other classses */
