@@ -1,12 +1,21 @@
 package cs3331System;
-
 import java.io.IOException;
+import java.io.FileWriter;
+//import java.io.IOException;
 import java.util.Scanner;
 
 /** This class is in charge of displaying a user-friendly, interactive menu that displays the programs functionality and options
  * @author Anali Bailey
  * @version 1.0 */
 public class MenuPopup{
+    public static boolean isNumeric(String str) {
+        try {
+            Integer.parseInt(str);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
     /** Constructor for MenuPopup */
     public MenuPopup(){
 
@@ -17,57 +26,94 @@ public class MenuPopup{
         Scanner input = new Scanner(System.in);
         Scientist scientist = new Scientist(null, null);
         int mainMenuChoice;
+        String userInput;
         int ScChoice, ScChoice1, ScChoice2;
         int SpRepChoice;
         int PolChoice;
         int AdminChoice;
         do{
-            System.out.println("**********************************");
-            System.out.println("Welcome To The Main Menu");
-            System.out.println("**********************************");
-            System.out.println("Enter A Value For An\nAction You Wish To Execute");
-            System.out.println("**********************************");
+            
+            boolean startMenu = false;
+            userInput = "";
+            mainMenuChoice = -1;
 
-            System.out.println("|1. Scientist");
-            System.out.println("|2. Space Agency Representative");
-            System.out.println("|3. Policymaker");
-            System.out.println("|4. Administrator");
-            System.out.println("|5. Exit");
-            System.out.println("**********************************");
+            while(!startMenu){
+                System.out.println("**********************************");
+                System.out.println("Welcome To The Main Menu");
+                System.out.println("**********************************");
+                System.out.println("Enter A Value For An\nAction You Wish To Execute");
+                System.out.println("**********************************");
+    
+                System.out.println("|1. Scientist");
+                System.out.println("|2. Space Agency Representative");
+                System.out.println("|3. Policymaker");
+                System.out.println("|4. Administrator");
+                System.out.println("|5. Exit");
+                System.out.println("**********************************");
+                userInput = input.next();
+                try{   
+                    mainMenuChoice = Integer.parseInt(userInput);
+                    startMenu = true;
 
-            mainMenuChoice = input.nextInt();
+                }catch(NumberFormatException e){
+                    System.out.println("Not a valid menu option. Try again.");
+                }
+            }
 
             switch(mainMenuChoice){
                 case 1:
                     do{
-                        System.out.println("**********************************");
-                        System.out.println("Scientist");
-                        System.out.println("**********************************");
-                        System.out.println("Enter A Value For An\nAction You Wish To Execute");
-                        System.out.println("**********************************");
 
-                        System.out.println("|1. Track Objects in Space");
-                        System.out.println("|2. Assess Orbit Status");
-                        System.out.println("|3. Back");
+                        startMenu = false;
+                        ScChoice = -1;
 
-                        ScChoice = input.nextInt();
+                        while(!startMenu){
+                            System.out.println("**********************************");
+                            System.out.println("Scientist");
+                            System.out.println("**********************************");
+                            System.out.println("Enter A Value For An\nAction You Wish To Execute");
+                            System.out.println("**********************************");
+    
+                            System.out.println("|1. Track Objects in Space");
+                            System.out.println("|2. Assess Orbit Status");
+                            System.out.println("|3. Back");
+                            userInput = input.next();
+                            try{   
+                                ScChoice = Integer.parseInt(userInput);
+                                startMenu = true;
+            
+                            }catch(NumberFormatException e){
+                                System.out.println("Not a valid menu option. Try again.");
+                            }
+                        }
+
 
                         switch (ScChoice) {
                             case 1:
                                 do{
-                                    System.out.println("**********************************");
-                                    System.out.println("Track Objects in Space");
-                                    System.out.println("**********************************");
-                                    System.out.println("Enter A Value For An\nAction You Wish To Execute");
-                                    System.out.println("**********************************");
-
-                                    System.out.println("|1. Rocket Body");
-                                    System.out.println("|2. Debris");
-                                    System.out.println("|3. Payload");
-                                    System.out.println("|4. Unknown");
-                                    System.out.println("|5. Back");
-
-                                    ScChoice1 = input.nextInt();
+                                    startMenu = false;
+                                    ScChoice1 = -1;
+                                    while(!startMenu){
+                                        System.out.println("**********************************");
+                                        System.out.println("Track Objects in Space");
+                                        System.out.println("**********************************");
+                                        System.out.println("Enter A Value For An\nAction You Wish To Execute");
+                                        System.out.println("**********************************");
+    
+                                        System.out.println("|1. Rocket Body");
+                                        System.out.println("|2. Debris");
+                                        System.out.println("|3. Payload");
+                                        System.out.println("|4. Unknown");
+                                        System.out.println("|5. Back");
+                                        userInput = input.next();
+                                        try{   
+                                            ScChoice1 = Integer.parseInt(userInput);
+                                            startMenu = true;
+                        
+                                        }catch(NumberFormatException e){
+                                            System.out.println("Not a valid menu option. Try again.");
+                                        }
+                                    }
 
                                     if(ScChoice1 == 1){
                                         scientist.trackRocketBodyInSpace();
@@ -86,21 +132,32 @@ public class MenuPopup{
 
                             case 2:
                                 do{
-                                    System.out.println("**********************************");
-                                    System.out.println("Assess Orbit Status");
-                                    System.out.println("**********************************");
-                                    System.out.println("Enter A Value For An\nAction You Wish To Execute");
-                                    System.out.println("**********************************");
-
-                                    System.out.println("|1. Track Objects in LEO");
-                                    System.out.println("|2. Assess if Debris is Still in Orbit");
-                                    System.out.println("|3. Back");
-                            
-                                    ScChoice2 = input.nextInt();
+                                    startMenu = false;
+                                    ScChoice2 = -1;
+                                    while(!startMenu){
+                                        System.out.println("**********************************");
+                                        System.out.println("Assess Orbit Status");
+                                        System.out.println("**********************************");
+                                        System.out.println("Enter A Value For An\nAction You Wish To Execute");
+                                        System.out.println("**********************************");
+    
+                                        System.out.println("|1. Track Objects in LEO");
+                                        System.out.println("|2. Assess if Debris is Still in Orbit");
+                                        System.out.println("|3. Back");
+                                        userInput = input.next();
+                                        try{   
+                                            ScChoice2 = Integer.parseInt(userInput);
+                                            startMenu = true;
+                        
+                                        }catch(NumberFormatException e){
+                                            System.out.println("Not a valid menu option. Try again.");
+                                        }
+                                    }
 
                                     if(ScChoice2 == 1){
                                         scientist.trackObjectsInLEO();
-                                    }else if (ScChoice2 == 2){
+                                    }
+                                    else if(ScChoice2 == 2){
                                         scientist.assessOrbitStatus();
                                     }
                                 }while(ScChoice2 != 3);
@@ -111,54 +168,92 @@ public class MenuPopup{
 
                 case 2:
                     do{
-                        System.out.println("**********************************");
-                        System.out.println("Space Agency Representative");
-                        System.out.println("**********************************");
-                        System.out.println("Enter A Value For An\nAction You Wish To Execute");
-                        System.out.println("**********************************");
+                        startMenu = false;
+                        SpRepChoice = -1;
+                        while(!startMenu){
+                            System.out.println("**********************************");
+                            System.out.println("Space Agency Representative");
+                            System.out.println("**********************************");
+                            System.out.println("Enter A Value For An\nAction You Wish To Execute");
+                            System.out.println("**********************************");
+    
+                            System.out.println("|1. Analyze Long-Term Impact");
+                            System.out.println("|2. Generate Density Reports");
+                            System.out.println("|3. Back");
+                            userInput = input.next();
+                            try{   
+                                SpRepChoice = Integer.parseInt(userInput);
+                                startMenu = true;
+            
+                            }catch(NumberFormatException e){
+                                System.out.println("Not a valid menu option. Try again.");
+                            }
+                        }
 
-                        System.out.println("|1. Analyze Long-Term Impact");
-                        System.out.println("|2. Generate Density Reports");
-                        System.out.println("|3. Back");
-
-                        SpRepChoice = input.nextInt();
                     }while(SpRepChoice != 3);
                 break;
 
                 case 3:
                     do{
-                        System.out.println("**********************************");
-                        System.out.println("Policymaker");
-                        System.out.println("**********************************");
-                        System.out.println("Enter A Value For An\nAction You Wish To Execute");
-                        System.out.println("**********************************");
+                        startMenu = false;
+                        PolChoice = -1;
+                        while(!startMenu){
+                            System.out.println("**********************************");
+                            System.out.println("Policymaker");
+                            System.out.println("**********************************");
+                            System.out.println("Enter A Value For An\nAction You Wish To Execute");
+                            System.out.println("**********************************");
+    
+                            System.out.println("|1. Review Reports on Debris Impact");
+                            System.out.println("|2. Assess Risk Levels for Future Space Missions");
+                            System.out.println("|3. Back");
+                            userInput = input.next();
+                            try{   
+                                PolChoice = Integer.parseInt(userInput);
+                                startMenu = true;
+            
+                            }catch(NumberFormatException e){
+                                System.out.println("Not a valid menu option. Try again.");
+                            }
+                        }
 
-                        System.out.println("|1. Review Reports on Debris Impact");
-                        System.out.println("|2. Assess Risk Levels for Future Space Missions");
-                        System.out.println("|3. Back");
 
-                        PolChoice = input.nextInt();
                     }while(PolChoice != 3);
                 break;
 
                 case 4:
                     do{
-                        System.out.println("**********************************");
-                        System.out.println("Administrator");
-                        System.out.println("**********************************");
-                        System.out.println("Enter A Value For An\nAction You Wish To Execute");
-                        System.out.println("**********************************");
+                        startMenu = false;
+                        AdminChoice = -1;
+                        while(!startMenu){
+                            System.out.println("**********************************");
+                            System.out.println("Administrator");
+                            System.out.println("**********************************");
+                            System.out.println("Enter A Value For An\nAction You Wish To Execute");
+                            System.out.println("**********************************");
+    
+                            System.out.println("|1. Create User");
+                            System.out.println("|2. Manage User");
+                            System.out.println("|3. Delete User");
+                            System.out.println("|4. Back");
+                            userInput = input.next();
+                            try{   
+                                AdminChoice = Integer.parseInt(userInput);
+                                startMenu = true;
+            
+                            }catch(NumberFormatException e){
+                                System.out.println("Not a valid menu option. Try again.");
+                            }
 
-                        System.out.println("|1. Create User");
-                        System.out.println("|2. Manage User");
-                        System.out.println("|3. Delete User");
-                        System.out.println("|4. Back");
+                        }
 
-                        AdminChoice = input.nextInt();
                     }while(AdminChoice != 4);
                 break;
             }
         } while(mainMenuChoice != 5);
+        FileWriter myWriter = new FileWriter("LogFile.txt",true);
+        myWriter.write("The session has ended.\n");
+        myWriter.close();
         input.close();
     }
 }
