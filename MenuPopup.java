@@ -3,6 +3,8 @@ import java.io.IOException;
 import java.io.FileWriter;
 //import java.io.IOException;
 import java.util.Scanner;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /** This class is in charge of displaying a user-friendly, interactive menu that displays the programs functionality and options
  * @author Anali Bailey
@@ -20,6 +22,16 @@ public class MenuPopup{
     public MenuPopup(){
 
     }
+    
+    /** 
+     * Gather the currents date and time and formats it as a string that will serve to log activities in a file.
+     * @return The current date and time. */
+    public static String currentDatetime(){
+        DateTimeFormatter datetimeFormat = DateTimeFormatter.ofPattern("[yyyy-MM-dd HH:mm:ss]");
+        String dateAndTime = LocalDateTime.now().format(datetimeFormat);
+        return dateAndTime;
+    }
+    
     /** Prints out a series of menus based off of user-input and retrieves necessary information from specific classes
      * @throws IOException to catch any possible errors from interpreting data from the user or other classes */
     public void printMenu() throws IOException{ 
@@ -251,8 +263,10 @@ public class MenuPopup{
                 break;
             }
         } while(mainMenuChoice != 5);
+        
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
-        myWriter.write("The session has ended.\n");
+        String dateAndTime = currentDatetime();
+        myWriter.write("["+ dateAndTime+"] The session has ended.\n");
         myWriter.close();
         input.close();
     }
