@@ -13,11 +13,13 @@ public class runSimulation{
     /** Accesses and displays the main menu which ultimately allows the user to use all assets of what the program is
      * @param args command line argument array
      * @throws IOException handles any possible errors from user input or other classses */
-    public static void main(String [] args) throws IOException{
-
+    public static void main(String [] args){
         MenuPopup menu = new MenuPopup();
-        menu.printMenu();
-
+        try {
+            menu.printMenu();
+        } catch (IOException e) {
+            System.out.println("Error displaying User-Interface");
+        }
         //This was just to help me see if TrackObjects worked 
         //Scientist scientist = new Scientist(null, null);
         //scientist.trackObjectsInLEO();

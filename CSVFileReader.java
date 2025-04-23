@@ -13,28 +13,29 @@ public class CSVFileReader{
     public CSVFileReader(){
 
     }
-    /** The file path of where the csv file is located */
-    public static String filePath = "C:/Users/baile/OneDrive/CS3331/rso_metrics.csv"; 
     /** Interprets the data within a csv file by reading it, ignoring the first row, and storing every row within a LinkedList of String Array
      * @return  a loaded LinkedList of the data in the csv without including the first row
      * @throws IOException to handle any errors occuring whiling reading or accessing the file 
      */
-    public static LinkedList <String[]> csvReader() throws IOException{
-    
+    public static LinkedList <String[]> csvReader()throws IOException{
         LinkedList<String[]> objectsList = new LinkedList<>(); 
-        //String filePath = "C:/Users/baile/OneDrive/CS3331/rso_metrics.csv";
-        BufferedReader br = new BufferedReader(new FileReader(filePath));
+
+        BufferedReader br = new BufferedReader(new FileReader("rso_metrics.csv"));
         String currLine;
         boolean firstcol = true;
-        while((currLine = br.readLine()) != null){
-            String[] content = currLine.split(",");
-            if(firstcol){
-                firstcol = false;
-                continue;
+        try {
+            while((currLine = br.readLine()) != null){
+                String[] content = currLine.split(",");
+                if(firstcol){
+                    firstcol = false;
+                    continue;
+                }
+                else{
+                    objectsList.add(content);
+                }
             }
-            else{
-                objectsList.add(content);
-            }
+        } catch (IOException e) {
+            System.out.println("The file is not being read properly.");
         }
         br.close();
         return objectsList;
