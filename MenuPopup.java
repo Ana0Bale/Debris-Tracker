@@ -10,14 +10,6 @@ import java.time.format.DateTimeFormatter;
  * @author Anali Bailey
  * @version 1.0 */
 public class MenuPopup{
-    public static boolean isNumeric(String str) {
-        try {
-            Integer.parseInt(str);
-            return true;
-        } catch (NumberFormatException e) {
-            return false;
-        }
-    }
     /** Constructor for MenuPopup */
     public MenuPopup(){
 
