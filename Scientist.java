@@ -91,7 +91,8 @@ public class Scientist implements GeneralMember ,TrackingSystem{
     public void trackRocketBodyInSpace() throws IOException{
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
-        LinkedList<RocketBody> rocketbodyObjectsList = RocketBody.rocketbodyObjectInformation(objectsList);
+        String[] headerRow = objectsList.remove(0);
+        LinkedList<RocketBody> rocketbodyObjectsList = RocketBody.rocketbodyObjectInformation(objectsList, headerRow);
         
         for(int i = 0; i < rocketbodyObjectsList.size(); i++){
             RocketBody rocketbody = rocketbodyObjectsList.get(i);
@@ -106,7 +107,8 @@ public class Scientist implements GeneralMember ,TrackingSystem{
     public void trackDebrisInSpace() throws IOException{
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
-        LinkedList<Debris> debrisObjectsList = Debris.debrisObjectInformation(objectsList);
+        String[] headerRow = objectsList.remove(0);
+        LinkedList<Debris> debrisObjectsList = Debris.debrisObjectInformation(objectsList, headerRow);
     
         for(int i = 0; i < debrisObjectsList.size(); i++){
             Debris debris = debrisObjectsList.get(i);
@@ -121,7 +123,8 @@ public class Scientist implements GeneralMember ,TrackingSystem{
     public void trackPayloadInSpace() throws IOException{
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
-        LinkedList<Payload> payloadObjectsList = Payload.payloadObjectInformation(objectsList);
+        String[] headerRow = objectsList.remove(0);
+        LinkedList<Payload> payloadObjectsList = Payload.payloadObjectInformation(objectsList, headerRow);
         //LinkedList<Unknown> unknownObjectsList = Unknown.unknownObjectInformation(objectsList);
         for(int i = 0; i < payloadObjectsList.size(); i++){
             Payload payload = payloadObjectsList.get(i);
@@ -136,7 +139,8 @@ public class Scientist implements GeneralMember ,TrackingSystem{
     public void trackUnknownInSpace() throws IOException{
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
-        LinkedList<Unknown> unknownObjectsList = Unknown.unknownObjectInformation(objectsList);
+        String[] headerRow = objectsList.remove(0);
+        LinkedList<Unknown> unknownObjectsList = Unknown.unknownObjectInformation(objectsList, headerRow);
 
         for(int i = 0; i < unknownObjectsList.size(); i++){
             Unknown unknown = unknownObjectsList.get(i);
@@ -151,12 +155,13 @@ public class Scientist implements GeneralMember ,TrackingSystem{
     public void trackObjectsInLEO() throws IOException{
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
+        String[] headerRow = objectsList.remove(0);
         LinkedList<SpaceObject> spaceObject = new LinkedList<>();
 
         for(int i = 0; i < objectsList.size(); i++){
             String[] row =  objectsList.get(i);
             if(row[4].equals("LEO")){
-                spaceObject.add(new SpaceObject(row));
+                spaceObject.add(new SpaceObject(row, headerRow));
             }
         }
         System.out.println(spaceObject.toString());
@@ -172,7 +177,7 @@ public class Scientist implements GeneralMember ,TrackingSystem{
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
         String dateAndTime = currentDatetime();
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
-        LinkedList<Debris> debrisObjectsList = Debris.debrisObjectInformation(objectsList);
+        LinkedList<Debris> debrisObjectsList = Debris.debrisObjectInformation(objectsList, null);
         FileWriter writer = new FileWriter("InOrbitFile.txt",true);
 
         Debris[] inOrbitDebris = new Debris[debrisObjectsList.size()];
@@ -269,6 +274,5 @@ public class Scientist implements GeneralMember ,TrackingSystem{
         myWriter.write("["+dateAndTime+"] "+outOfOrbitCount+" debris objects have exited their orbit.\n");
         myWriter.write("["+dateAndTime+"] Scientist assessed orbital drift risk all debris.\n");
         myWriter.close();
-
     }
 }
