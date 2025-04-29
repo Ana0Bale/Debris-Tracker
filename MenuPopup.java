@@ -248,7 +248,13 @@ public class MenuPopup{
                             }catch(NumberFormatException e){
                                 System.out.println("Not a valid menu option. Try again.");
                             }
-
+                            if (AdminChoice == 1){
+                                admin.createUser(scientistMap,adminMap,spaceRepMap,policyMakeRep,idCounter);
+                                idCounter++;
+                            }
+                            else if (AdminChoice == 2){
+                                admin.manageUser(scientistMap,adminMap,spaceRepMap,policyMakeRep);
+                            }
                         }
 
                     }while(AdminChoice != 4);
