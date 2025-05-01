@@ -254,7 +254,8 @@ public class MenuPopup{
                             }
                             else if (AdminChoice == 2){
                                 admin.manageUser(scientistMap,adminMap,spaceRepMap,policyMakeRep);
-                            }
+                            } else if (AdminChoice == 3){
+                                admin.deleteUser();
                         }
 
                     }while(AdminChoice != 4);
