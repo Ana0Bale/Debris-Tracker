@@ -29,8 +29,14 @@ public class MenuPopup{
     public void printMenu() throws IOException{ 
         Scanner input = new Scanner(System.in);
         Scientist scientist = new Scientist(null, null);
+        Administrator admin = new Administrator(null,null);
+        HashMap<Integer, Scientist> scientistMap = new HashMap<>();
+        HashMap<Integer, Administrator> adminMap = new HashMap<>();
+        HashMap<Integer, SpaceRepresentative> spaceRepMap = new HashMap<>();
+        HashMap<Integer, PolicyMaker> policyMakeRep = new HashMap<>();
         int mainMenuChoice;
         String userInput;
+        int idCounter = 0;
         int ScChoice, ScChoice1, ScChoice2;
         int SpRepChoice;
         int PolChoice;
