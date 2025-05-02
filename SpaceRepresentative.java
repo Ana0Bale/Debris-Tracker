@@ -21,7 +21,8 @@ interface DebrisDensityAnalysis{
 /** 
  * This class create a SpaceRepresentative object and implements the GeneralMember, ImpactAnalysis, and DebrisDensityAnalysis interfaces 
  * to execute their its different functionalities.
- * @author Mia Villela */
+ * @author Mia Villela
+ * @author Anali Bailey*/
 public class SpaceRepresentative implements GeneralMember, DebrisDensityAnalysis {
     /** The name of the SpaceRepresentative. */
     public String name;
