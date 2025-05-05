@@ -15,46 +15,27 @@ interface RiskLevel {
 }
 
 /**
- * This class provides a blueprint of all the functionality for a PolicyMaker.
+ * This class provides a blueprint of all the functionality for a PolicyMaker by extending the GeneralMember class and implementing its functionality interfaces.
  * @author Mia Villela */
-class PolicyMaker implements GeneralMember, DebrisImpactReport, RiskLevel{
-    /** The name of the PolicyMaker. */
-    public String name;
-    /** The name of the department the PolicMaker belongs to. */
-    public String department;
-
+public class PolicyMaker extends GeneralMember implements DebrisImpactReport, RiskLevel{
     /** Contructs a PolicyMaker object. */
-    PolicyMaker(){};
-
-    /** Constructs a PolicyMaker object with their name and department.
-     * @param nameIn The name of the PolicyMaker. 
-     * @param deptIn The department the PolicyMaker belongs to. */
-    public PolicyMaker(String nameIn, String deptIn){
-        this.name = nameIn;
-        this.department = deptIn;
+    PolicyMaker(){
+        super();
     }
 
-    /** 
-     * Sets the name of the PolicyMaker.
-     * @param nameIn The name of the PolicyMaker. */
-    public void setName(String nameIn){
-        this.name = nameIn;
+    //new new
+    /** Constructs an PolicyMaker object with all parameters. 
+     * @param memberUsernameIn The username for the PolicyMaker object
+     * @param memberPasswordIn The password for the PolicyMaker object
+     * @param memberNameIn The name of the PolicyMaker object
+     * @param memberTypeIn The type of account for the PolicyMaker object
+    */
+    public PolicyMaker(String memberUsernameIn, String memberPasswordIn, String memberNameIn, String memberTypeIn){
+        super(memberUsernameIn,memberPasswordIn,memberNameIn,memberTypeIn);
     }
-    /** Sets the department the PolicyMaker belongs to.
-     *  @param The PolicyMaker's department. */
-    public void setDepartment(String departmentIn){
-        this.department = departmentIn;
-    }
-    /** Gets the name of the PolicyMaker.
-     * @return The name of the PolicyMaker. */
-    public String getName(){
-        return this.name;
-    }
-    /** Gets the department of the PolicyMaker.
-     * @return The department the PolicyMaker belongs to. */
-    public String getDepartment(){
-        return this.department;
-    }
+    //new new
+
+
     /** Generates an impact report. */
     public void generateImpactReport() throws IOException{
         System.out.println("Debris impact report generated.");
@@ -64,6 +45,9 @@ class PolicyMaker implements GeneralMember, DebrisImpactReport, RiskLevel{
     public void generateRiskLevel() throws IOException{
         System.out.println("Risk levels were assessed.");
     }
+
+    
+}
 
     
 }
