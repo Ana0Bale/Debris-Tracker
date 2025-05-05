@@ -19,47 +19,33 @@ interface DebrisDensityAnalysis{
 }
 
 /** 
- * This class create a SpaceRepresentative object and implements the GeneralMember, ImpactAnalysis, and DebrisDensityAnalysis interfaces 
+ * This class create a SpaceRepresentative object extends the GeneralMember and implements ImpactAnalysis, and DebrisDensityAnalysis interfaces 
  * to execute their its different functionalities.
  * @author Mia Villela
  * @author Anali Bailey*/
-public class SpaceRepresentative implements GeneralMember, DebrisDensityAnalysis {
-    /** The name of the SpaceRepresentative. */
-    public String name;
-    /** The department of the SpaceRepresentative. */
-    public String department;
+public class SpaceRepresentative extends GeneralMember implements ImpactAnalysis, DebrisDensityAnalysis {
+    /** Constructs an Administrator object with no parameters. */
+    public SpaceRepresentative(){
+        super();
+    };
 
-    /** Constructs a SpaceRepresentative with a name and department.
-     * @param nameIn The name of the SpaceRepresentative.
-     * @param deptIn The department of the SpaceRepresentative. */
-    public SpaceRepresentative(String nameIn, String deptIn){
-        this.name = nameIn;
-        this.department = deptIn;
-    }
-
-    /** 
-     * Sets the name of the SpaceRepresentative.
-     * @param nameIn The name of the SpaceRepresentative. */
-    public void setName(String nameIn){
-        this.name = nameIn;
-    }
     
-    /** Sets the department the SpaceRepresentative belongs to.
-     *  @param departmentIn SpaceRepresentative's department. */
-    public void setDepartment(String departmentIn){
-        this.department = departmentIn;
+    //new new
+    /** Constructs an SpaceRepresentative object with all parameters. 
+     * @param memberUsernameIn The username for the SpaceRepresentative object
+     * @param memberPasswordIn The password for the SpaceRepresentative object
+     * @param memberNameIn The name of the SpaceRepresentative object
+     * @param memberTypeIn The type of account for the SpaceRepresentative object
+    */
+    public SpaceRepresentative(String memberUsernameIn, String memberPasswordIn, String memberNameIn, String memberTypeIn){
+        super(memberUsernameIn,memberPasswordIn,memberNameIn,memberTypeIn);
     }
+    //new new
+    public static String currentDatetime(){
+        DateTimeFormatter datetimeFormat = DateTimeFormatter.ofPattern("[yyyy-MM-dd HH:mm:ss]");
+        String dateAndTime = LocalDateTime.now().format(datetimeFormat);
+        return dateAndTime;
     
-    /** Gets the name of the SpaceRepresentative.
-     * @return The name of the SpaceRepresentative. */
-    public String getName(){
-        return this.name;
-    }
-    
-    /** Gets the department of the SpaceRepresentative.
-     * @return The department the SpaceRepresentative belongs to. */
-    public String getDepartment(){
-        return this.department;
     }
 
     public static String currentDatetime(){
