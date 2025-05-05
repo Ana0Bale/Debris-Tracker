@@ -215,6 +215,11 @@ public class MenuPopup{
                                     }catch(NumberFormatException e){
                                         System.out.println("Not a valid menu option. Try again.");
                                     }
+                                    if(SpRepChoice == 1){
+                                        spaceRep.longTemrImpact();
+                                    }else if(SpRepChoice == 2){
+                                        spaceRep.debrisDensityReport();
+                                    }
                                 }
 
                             }while(SpRepChoice != 3);
