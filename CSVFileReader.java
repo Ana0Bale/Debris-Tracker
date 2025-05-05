@@ -22,17 +22,11 @@ public class CSVFileReader{
 
         BufferedReader br = new BufferedReader(new FileReader("rso_metrics.csv"));
         String currLine;
-        boolean firstcol = true;
+        //boolean firstcol = true;
         try {
             while((currLine = br.readLine()) != null){
                 String[] content = currLine.split(",");
-                if(firstcol){
-                    firstcol = false;
-                    continue;
-                }
-                else{
-                    objectsList.add(content);
-                }
+                objectsList.add(content);
             }
         } catch (IOException e) {
             System.out.println("The file is not being read properly.");
