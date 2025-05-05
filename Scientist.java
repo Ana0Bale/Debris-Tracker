@@ -30,53 +30,25 @@ interface TrackingSystem{
 }
 
 /** 
- * This class implements the GeneralMember and TrackingSystem interfaces to perform the requests selected in the menu for the Scientist. 
+ * This class extends the GeneralMember class and implments the TrackingSystem interface to perform the requests selected in the menu for the Scientist. 
  * Here the information of the specific object is gathered and printed out as well as added to a txt file and csv file.
  * @author Mia Villela
  * @author Anali Bailey */
-public class Scientist implements GeneralMember ,TrackingSystem{ 
-    /** The name of the scientist. */
-    public String name;
-    /** The department the scientist belongs to.*/
-    public String department;
-
-    //public CSVFileReader csvFileReader;
-
+public class Scientist extends GeneralMember implements TrackingSystem{ 
     /** Constructs the scientist. */
-    Scientist(){};
+    Scientist(){
+        super();
+    };
 
-    /** Contructs the scientist with a name and department.
-     * @param nameIn the name of the Scientist
-     * @param deptIn the department Scientist is in
+    //new new
+    /** Constructs an Scientist object with all parameters.
+     * @param memberUsernameIn The username for the Scientist object
+     * @param memberPasswordIn The password for the Scientist object
+     * @param memberNameIn The name of the Scientist object
+     * @param memberTypeIn The type of account for the Scientist object
      */
-    public Scientist(String nameIn, String deptIn){
-        this.name = nameIn;
-        this.department = deptIn;
-    }
-
-    /** 
-     * Sets the name of the scientist.
-     * @param nameIn The name of the scientist. */
-    public void setName(String nameIn){
-        this.name = nameIn;
-    }
-
-    /** Sets the department the scientist belongs to.
-     *  @param departmentIn scientist's department. */
-    public void setDepartment(String departmentIn){
-        this.department = departmentIn;
-    }
-    
-    /** Gets the name of the scientist.
-     * @return The name of the scientist. */
-    public String getName(){
-        return this.name;
-    }
-
-    /** Gets the department of the scientist.
-     * @return The department the scientist belongs to. */
-    public String getDepartment(){
-        return this.department;
+    public Scientist(String memberUsernameIn, String memberPasswordIn, String memberNameIn, String memberTypeIn){
+        super(memberUsernameIn,memberPasswordIn,memberNameIn,memberTypeIn);
     }
     
     /** 
