@@ -51,21 +51,8 @@ public class Administrator extends GeneralMember{
             if (memberMapIn.size()==0 || !memberMapIn.containsKey(username)){
                 GeneralMember newUser = userFactory.getActor(accountType,username,password,name);
                 memberMapIn.put(username, newUser);
-                String inputFile = "accounts.csv";
-                boolean fileExists = new File(inputFile).exists();
 
-
-
-                try (PrintWriter pw = new PrintWriter(new FileWriter(inputFile))){
-                    pw.println("Username,Password");
-                    for (Map.Entry<String, GeneralMember> entry : memberMapIn.entrySet()) {
-                        GeneralMember temp = entry.getValue();
-                        String[] line = new String[]{entry.getKey(),temp.getMemberPassword()};
-                        pw.println(String.join(",",line));
-                    }
-                } catch (IOException e) {
-                    System.out.println("The file is not being read properly.");
-                }
+                writeMemberInfoToFile(memberMapIn);
         
                 System.out.println("new user created");
             }else{
@@ -82,27 +69,22 @@ public class Administrator extends GeneralMember{
     public void deleteUser(HashMap<String,GeneralMember> memberMapIn){
         Scanner input = new Scanner(System.in);
 
-        System.out.println("Enter the name: ");
-        String name = input.next();
         System.out.println("Enter the username: ");
         String username = input.next();
 
         if (memberMapIn.size()!=0 || memberMapIn.containsKey(username)){
-            memberMapIn.remove(username);
-
-            String inputFile = "accounts.csv";
-    
-            try (PrintWriter pw = new PrintWriter(new FileWriter(inputFile))){
-                pw.println("Username,Password");
-                for (Map.Entry<String, GeneralMember> entry : memberMapIn.entrySet()) {
-                    GeneralMember temp = entry.getValue();
-                    String[] line = new String[]{entry.getKey(),temp.getMemberPassword()};
-                    pw.println(String.join(",",line));
-                }
-            } catch (IOException e) {
-                System.out.println("The file is not being read properly.");
+            System.out.println("Confirm the changes: (Enter 'yes' or 'no')");
+            String confirmChange = input.next();
+            if(confirmChange.equalsIgnoreCase("yes")){
+                memberMapIn.remove(username);
+                writeMemberInfoToFile(memberMapIn);
+                System.out.println("The account was deleted.");
+            }else{
+                System.out.println("The account was not deleted.");
             }
-            System.out.println("user was modified");
+
+    
+            
         }else{
             System.out.println("The username entered does not exist.");
         }
@@ -112,7 +94,7 @@ public class Administrator extends GeneralMember{
 
     /** An account is managed by the administrator for any other actor of the system (e.g., Scientist, PolicyMaker, SpaceRepresentative, Administrator). */
     public void manageUser(HashMap<String,GeneralMember> memberMapIn){
-        String inputFile = "accounts.csv";
+        // String inputFile = "accounts.csv";
 
 
         Scanner userInput = new Scanner(System.in);
@@ -160,16 +142,8 @@ public class Administrator extends GeneralMember{
                 }else{
                     System.out.println("An unvalid parameter to change was entered.");
                 }
-                try (PrintWriter pw = new PrintWriter(new FileWriter(inputFile))){
-                    pw.println("Username,Password");
-                    for (Map.Entry<String, GeneralMember> entry : memberMapIn.entrySet()) {
-                        GeneralMember tempUser = entry.getValue();
-                        String[] line = new String[]{entry.getKey(),tempUser.getMemberPassword()};
-                        pw.println(String.join(",",line));
-                    }
-                } catch (IOException e) {
-                    System.out.println("The file is not being read properly.");
-                }
+
+                writeMemberInfoToFile(memberMapIn);
             }else {
                 System.out.println("The password entered does not match the password in the system.");
             }
@@ -178,5 +152,19 @@ public class Administrator extends GeneralMember{
         }else{
             System.out.println("The username was not found the system.");
         }
+    }
+    public void writeMemberInfoToFile(HashMap<String,GeneralMember> memberMapIn){
+        String inputFile = "accounts.csv";
+        try (PrintWriter pw = new PrintWriter(new FileWriter(inputFile))){
+            pw.println("Username,Password,Name,AccountType");
+            for (Map.Entry<String, GeneralMember> entry : memberMapIn.entrySet()) {
+                GeneralMember tempUser = entry.getValue();
+                String[] line = new String[]{entry.getKey(),tempUser.getMemberPassword(),tempUser.getMemberName(),tempUser.getMemberType()};
+                pw.println(String.join(",",line));
+            }
+        } catch (IOException e) {
+            System.out.println("The file is not being read properly.");
+        }
+
     }
 }
