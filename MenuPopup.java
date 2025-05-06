@@ -30,10 +30,11 @@ public class MenuPopup{
      * @throws IOException to catch any possible errors from interpreting data from the user or other classes */
     public void printMenu() throws IOException{ 
         Scanner input = new Scanner(System.in);
-
-        Scientist scientist = new Scientist();
-        Administrator admin = new Administrator();
         HashMap<String, GeneralMember> memberMap = new HashMap<>();
+
+        Administrator admin = new Administrator("Admin1","password123","Sarah","administrator");
+        memberMap.put(admin.getMemberUsername(),admin);    
+        admin.writeMemberInfoToFile(memberMap);
 
         int mainMenuChoice;
         String userInput;
@@ -265,8 +266,8 @@ public class MenuPopup{
                     break;
 
                     case 4:
-                        // GeneralMember currentAdmin = newAuthenticator.authenticateUser(memberMap);
-                        // if(currentAdmin!=null){
+                         GeneralMember currentAdmin = newAuthenticator.authenticateUser(memberMap);
+                         if(currentAdmin!=null){
                             do{
                                 startMenu = false;
                                 AdminChoice = -1;
@@ -327,10 +328,10 @@ public class MenuPopup{
                                 }
 
                             }while(AdminChoice != 4);
-                        // }else{
-                        //     System.out.println("The system could not authenticate the user. Please try again.");
-                        //     break;
-                        // }
+                         }else{
+                             System.out.println("The system could not authenticate the user. Please try again.");
+                             break;
+                         }
                     break;
                 }
             } while(mainMenuChoice != 5);
