@@ -44,10 +44,5 @@ public class PolicyMaker extends GeneralMember implements DebrisImpactReport, Ri
     /** Provides assess risk levels. */
     public void generateRiskLevel() throws IOException{
         System.out.println("Risk levels were assessed.");
-    }
-
-    
-}
-
-    
+    }  
 }

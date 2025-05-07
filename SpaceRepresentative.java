@@ -4,6 +4,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.InputMismatchException;
 import java.util.LinkedList;
 import java.util.Scanner;
 
@@ -28,8 +29,6 @@ public class SpaceRepresentative extends GeneralMember implements ImpactAnalysis
     public SpaceRepresentative(){
         super();
     };
-
-    
     //new new
     /** Constructs an SpaceRepresentative object with all parameters. 
      * @param memberUsernameIn The username for the SpaceRepresentative object
@@ -40,14 +39,6 @@ public class SpaceRepresentative extends GeneralMember implements ImpactAnalysis
     public SpaceRepresentative(String memberUsernameIn, String memberPasswordIn, String memberNameIn, String memberTypeIn){
         super(memberUsernameIn,memberPasswordIn,memberNameIn,memberTypeIn);
     }
-    //new new
-    public static String currentDatetime(){
-        DateTimeFormatter datetimeFormat = DateTimeFormatter.ofPattern("[yyyy-MM-dd HH:mm:ss]");
-        String dateAndTime = LocalDateTime.now().format(datetimeFormat);
-        return dateAndTime;
-    
-    }
-
     public static String currentDatetime(){
         DateTimeFormatter datetimeFormat = DateTimeFormatter.ofPattern("[yyyy-MM-dd HH:mm:ss]");
         String dateAndTime = LocalDateTime.now().format(datetimeFormat);
@@ -84,52 +75,56 @@ public class SpaceRepresentative extends GeneralMember implements ImpactAnalysis
 
         Scanner input = new Scanner(System.in);
 
-        System.out.print("Enter a longitude value for the lower limit:");
-        double lowerlim = input.nextDouble();
-        System.out.print("Enter a longitude value for the lower limit:");
-        double upperlim = input.nextDouble();
+        try{
+            System.out.print("Enter a longitude value for the lower limit: ");
+            double lowerlim = input.nextDouble();
+            System.out.print("Enter a longitude value for the lower limit: ");
+            double upperlim = input.nextDouble();
 
-        int inRangeCntr = 0;
+            int inRangeCntr = 0;
 
-        int longitudeindex = 0;
-        int recordidindex = 0;
-        int satelliteindex = 0;
-        int countryindex = 0;
-        int orbitindex = 0;
-        int yearindex = 0;
-        System.out.println("Results based on user input...");
+            int longitudeindex = 0;
+            int recordidindex = 0;
+            int satelliteindex = 0;
+            int countryindex = 0;
+            int orbitindex = 0;
+            int yearindex = 0;
+            System.out.println("Results based on user input...");
 
-        for(int i = 0; i < headerRow.length; i++){
-            if(headerRow[i].equals("longitude")){
-                longitudeindex = i;
+            for(int i = 0; i < headerRow.length; i++){
+                if(headerRow[i].equals("longitude")){
+                    longitudeindex = i;
+                }
+                else if(headerRow[i].equals("record_id")){
+                    recordidindex = i;
+                }
+                else if(headerRow[i].equals("satellite_name")){
+                    satelliteindex = i;
+                }
+                else if(headerRow[i].equals("country")){
+                    countryindex = i;
+                }
+                else if(headerRow[i].equals("approximate_orbit_type")){
+                    orbitindex = i;
+                }
+                else if(headerRow[i].equals("launch_year")){
+                    yearindex = i;
+                }
             }
-            else if(headerRow[i].equals("record_id")){
-                recordidindex = i;
+
+            for(int i = 0; i < objectsList.size(); i++){
+                String[] row = objectsList.get(i); 
+                Double listLongitude = Double.parseDouble(row[longitudeindex]);
+                if(listLongitude >= lowerlim && listLongitude <= upperlim){
+                    inRangeCntr++;
+                    System.out.println("Record ID: " + row[recordidindex] + ", Satellite Name: " + row[satelliteindex] + ", Country: "
+                        + row[countryindex] + ", Orbit Type: " + row[orbitindex] + ", Launch Year: " + row[yearindex]);
+                }
             }
-            else if(headerRow[i].equals("satellite_name")){
-                satelliteindex = i;
-            }
-            else if(headerRow[i].equals("country")){
-                countryindex = i;
-            }
-            else if(headerRow[i].equals("approximate_orbit_type")){
-                orbitindex = i;
-            }
-            else if(headerRow[i].equals("launch_year")){
-                yearindex = i;
-            }
+            System.out.println("Total objects in longitude range... " + inRangeCntr);
+        } catch(InputMismatchException e){
+            System.out.println("Please provide either a decimal or whole number.");
         }
-
-        for(int i = 0; i < objectsList.size(); i++){
-            String[] row = objectsList.get(i); 
-            Double listLongitude = Double.parseDouble(row[longitudeindex]);
-            if(listLongitude >= lowerlim && listLongitude <= upperlim){
-                inRangeCntr++;
-                System.out.println("Record ID: " + row[recordidindex] + ", Satellite Name: " + row[satelliteindex] + ", Country: "
-                    + row[countryindex] + ", Orbit Type: " + row[orbitindex] + ", Launch Year: " + row[yearindex]);
-            }
-        }
-        System.out.println("Total objects in longitude range..." + inRangeCntr);
 
         String dateAndTime = currentDatetime();
         myWriter.write("["+dateAndTime+"] Space Representative queried Density Report.\n");

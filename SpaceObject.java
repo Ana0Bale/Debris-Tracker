@@ -1,6 +1,7 @@
 package cs3331System;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.LinkedList;
 
 /** This class is a representation of the classifications that fall under and define a "Space Object"
@@ -56,14 +57,13 @@ public class SpaceObject{
         this.days_old = days_old;
         this.conjunction_count = conjunction_count;
     }
-
     /** This is an overriden contructor for SpaceObject that initializes the locations of where to find the default values in the csv
     * @param row A type of String Array that sets the retrieves the data from said "location", the value in parenthesis, in the csv 
      * @throws IOException */
     public SpaceObject(String[] row, String[] headerRow) throws IOException{
         //LinkedList<String[]> objectsList = CSVFileReader.csvReader();
         //String[] headerRow = objectsList.get(0);
-        this.record_id = row[0];
+        //this.record_id = row[0];
         for(int i = 0; i < headerRow.length; i++){
             switch(headerRow[i].trim().toLowerCase()){
                 case "record_id":
@@ -91,13 +91,13 @@ public class SpaceObject{
                     this.avg_longtitude = Double.parseDouble(row[i]);
                 break;
                 case "geohash":
-                    this.geohash = row[i];
+                    this.geohash = String.join(",", Arrays.copyOfRange(row, i, i + 2));
                 break;
                 case "days_old":
-                    this.days_old = Integer.parseInt(row[19]);
+                    this.days_old = Integer.parseInt(row[i+1]);
                 break;
                 case "conjunction_count":
-                    this.conjunction_count = Integer.parseInt(row[20]);
+                    this.conjunction_count = Integer.parseInt(row[i+1]);
                 break;
             }
         }

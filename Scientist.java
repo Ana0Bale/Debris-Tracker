@@ -30,7 +30,7 @@ interface TrackingSystem{
 }
 
 /** 
- * This class extends the GeneralMember class and implments the TrackingSystem interface to perform the requests selected in the menu for the Scientist. 
+ * This class implements the GeneralMember and TrackingSystem interfaces to perform the requests selected in the menu for the Scientist. 
  * Here the information of the specific object is gathered and printed out as well as added to a txt file and csv file.
  * @author Mia Villela
  * @author Anali Bailey */
@@ -50,7 +50,6 @@ public class Scientist extends GeneralMember implements TrackingSystem{
     public Scientist(String memberUsernameIn, String memberPasswordIn, String memberNameIn, String memberTypeIn){
         super(memberUsernameIn,memberPasswordIn,memberNameIn,memberTypeIn);
     }
-    
     /** 
      * Gather the currents date and time and formats it as a string that will serve to log activities in a file.
      * @return The current date and time. */

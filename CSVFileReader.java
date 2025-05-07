@@ -20,11 +20,12 @@ public class CSVFileReader{
     public static LinkedList <String[]> csvReader()throws IOException{
         LinkedList<String[]> objectsList = new LinkedList<>(); 
 
-        BufferedReader br = new BufferedReader(new FileReader("rso_metrics.csv"));
+        BufferedReader br = new BufferedReader(new FileReader("rso_metrics_columns_jumbled.csv"));
         String currLine;
-        //boolean firstcol = true;
+
         try {
             while((currLine = br.readLine()) != null){
+                currLine = currLine.replace("\uFEFF", "");
                 String[] content = currLine.split(",");
                 objectsList.add(content);
             }

@@ -30,6 +30,7 @@ public class MenuPopup{
      * @throws IOException to catch any possible errors from interpreting data from the user or other classes */
     public void printMenu() throws IOException{ 
         Scanner input = new Scanner(System.in);
+
         HashMap<String, GeneralMember> memberMap = new HashMap<>();
 
         Administrator admin = new Administrator("Admin1","password123","Sarah","administrator");
@@ -43,17 +44,11 @@ public class MenuPopup{
         int PolChoice;
         int AdminChoice;
 
-        //newnew
-
         AuthenticateUser newAuthenticator = new AuthenticateUser();
-
-        //newnew
             do{
-
                 boolean startMenu = false;
                 userInput = "";
                 mainMenuChoice = -1;
-
                 while(!startMenu){
                     System.out.println("**********************************");
                     System.out.println("Welcome To The Main Menu");
@@ -79,14 +74,11 @@ public class MenuPopup{
 
                 switch(mainMenuChoice){
                     case 1:
-                        GeneralMember currentSci = newAuthenticator.authenticateUser(memberMap);
-                        if(currentSci!=null){
-                                
-                                
+                        Scientist scientist = (Scientist)AuthenticateUser.authenticateUser(memberMap);
+                        if(scientist!=null){    
                             do{
                                 startMenu = false;
                                 ScChoice = -1;
-
                                 while(!startMenu){
                                     System.out.println("**********************************");
                                     System.out.println("Scientist");
@@ -106,8 +98,6 @@ public class MenuPopup{
                                         System.out.println("Not a valid menu option. Try again.");
                                     }
                                 }
-
-
                                 switch (ScChoice) {
                                     case 1:
                                         do{
@@ -134,7 +124,6 @@ public class MenuPopup{
                                                     System.out.println("Not a valid menu option. Try again.");
                                                 }
                                             }
-
                                             if(ScChoice1 == 1){
                                                 scientist.trackRocketBodyInSpace();
                                             }
@@ -149,7 +138,6 @@ public class MenuPopup{
                                             }
                                         }while(ScChoice1 != 5);
                                     break;
-
                                     case 2:
                                         do{
                                             startMenu = false;
@@ -173,7 +161,6 @@ public class MenuPopup{
                                                     System.out.println("Not a valid menu option. Try again.");
                                                 }
                                             }
-
                                             if(ScChoice2 == 1){
                                                 scientist.trackObjectsInLEO();
                                             }
@@ -189,12 +176,9 @@ public class MenuPopup{
                             break;
                         }
                     break;
-
                     case 2:
-                        GeneralMember currentSpaceRep = newAuthenticator.authenticateUser(memberMap);
-                        if(currentSpaceRep!=null){
-                                
-                        
+                        SpaceRepresentative SpaceRep = (SpaceRepresentative)AuthenticateUser.authenticateUser(memberMap);
+                        if(SpaceRep!=null){
                             do{
                                 startMenu = false;
                                 SpRepChoice = -1;
@@ -216,24 +200,22 @@ public class MenuPopup{
                                     }catch(NumberFormatException e){
                                         System.out.println("Not a valid menu option. Try again.");
                                     }
-                                    if(SpRepChoice == 1){
-                                        spaceRep.longTemrImpact();
-                                    }else if(SpRepChoice == 2){
-                                        spaceRep.debrisDensityReport();
-                                    }
                                 }
-
+                                if(SpRepChoice == 1){
+                                    SpaceRep.longTermImpact();
+                                }
+                                else if(SpRepChoice == 2){
+                                    SpaceRep.debrisDensityReport();
+                                }
                             }while(SpRepChoice != 3);
                         }else{
                             System.out.println("The system could not authenticate the user. Please try again.");
                             break;
                         }
                     break;
-
                     case 3:
-                        GeneralMember currentPolMaker = newAuthenticator.authenticateUser(memberMap);
+                        PolicyMaker currentPolMaker = (PolicyMaker)AuthenticateUser.authenticateUser(memberMap);
                         if(currentPolMaker!=null){
-                        
                             do{
                                 startMenu = false;
                                 PolChoice = -1;
@@ -256,18 +238,15 @@ public class MenuPopup{
                                         System.out.println("Not a valid menu option. Try again.");
                                     }
                                 }
-
-
                             }while(PolChoice != 3);
                         }else{
                             System.out.println("The system could not authenticate the user. Please try again.");
                             break;   
                         }
                     break;
-
                     case 4:
-                         GeneralMember currentAdmin = newAuthenticator.authenticateUser(memberMap);
-                         if(currentAdmin!=null){
+                        //Administrator admin = (Administrator)AuthenticateUser.authenticateUser(memberMap);
+                        //if(admin!=null){
                             do{
                                 startMenu = false;
                                 AdminChoice = -1;
@@ -300,7 +279,7 @@ public class MenuPopup{
                                         for (Map.Entry<String, GeneralMember> entry : memberMap.entrySet()){
                                             System.out.println("Key: " + entry.getKey() + ", Value: " + entry.getValue());
                                         }
-                                        // idCounter++;
+                                        //idCounter++;
                                     }
                                     else if (AdminChoice == 2){
                                         System.out.println("before");
@@ -328,10 +307,11 @@ public class MenuPopup{
                                 }
 
                             }while(AdminChoice != 4);
-                         }else{
-                             System.out.println("The system could not authenticate the user. Please try again.");
-                             break;
-                         }
+                        //}
+                        //else{
+                        //     System.out.println("The system could not authenticate the user. Please try again.");
+                        //     break;
+                        //}
                     break;
                 }
             } while(mainMenuChoice != 5);
@@ -340,7 +320,6 @@ public class MenuPopup{
             String dateAndTime = currentDatetime();
             myWriter.write("["+ dateAndTime+"] The session has ended.\n");
             myWriter.close();
-            input.close();
-        //}
+            input.close(); 
     }
 }
