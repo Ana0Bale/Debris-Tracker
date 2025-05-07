@@ -27,9 +27,14 @@ public class Administrator extends GeneralMember{
         super(memberUsernameIn,memberPasswordIn,memberNameIn,memberTypeIn);
     }
     //new new
+    public static String currentDatetime() {
+      DateTimeFormatter var0 = DateTimeFormatter.ofPattern("[yyyy-MM-dd HH:mm:ss]");
+      String var1 = LocalDateTime.now().format(var0);
+      return var1;
+    }
 
     /** An account is created by the administrator for any other actor of the system (e.g., Scientist, PolicyMaker, SpaceRepresentative, Administrator). */
-    public void createUser(HashMap<String,GeneralMember> memberMapIn){
+    public void createUser(HashMap<String,GeneralMember> memberMapIn)throws IOException {
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
         ActorFactory userFactory = new ActorFactory();
         Scanner input = new Scanner(System.in);
@@ -64,7 +69,7 @@ public class Administrator extends GeneralMember{
     }
 
     /** An account is deleted by the administrator for any other actor of the system (e.g., Scientist, PolicyMaker, SpaceRepresentative, Administrator). */
-    public void deleteUser(HashMap<String,GeneralMember> memberMapIn){
+    public void deleteUser(HashMap<String,GeneralMember> memberMapIn)throws IOException {
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
         Scanner input = new Scanner(System.in);
 
@@ -96,7 +101,7 @@ public class Administrator extends GeneralMember{
     }
 
     /** An account is managed by the administrator for any other actor of the system (e.g., Scientist, PolicyMaker, SpaceRepresentative, Administrator). */
-    public void manageUser(HashMap<String,GeneralMember> memberMapIn){
+    public void manageUser(HashMap<String,GeneralMember> memberMapIn)throws IOException {
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
 
         Scanner userInput = new Scanner(System.in);
