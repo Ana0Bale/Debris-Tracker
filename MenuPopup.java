@@ -75,7 +75,7 @@ public class MenuPopup{
 
                 switch(mainMenuChoice){
                     case 1:
-                        Scientist scientist = (Scientist)AuthenticateUser.authenticateUser(memberMap);
+                        Scientist scientist = (Scientist)AuthenticateUser.authenticateUser(memberMap,"scientist");
                         if(scientist!=null){ 
                             String dateAndTime = currentDatetime();
                             myWriter.write("["+dateAndTime+"] "+ scientist.getMemberType() +" " +scientist.getMemberUsername() +" succesfully logged in.\n");
@@ -181,7 +181,7 @@ public class MenuPopup{
                         }
                     break;
                     case 2:
-                        SpaceRepresentative SpaceRep = (SpaceRepresentative)AuthenticateUser.authenticateUser(memberMap);
+                        SpaceRepresentative SpaceRep = (SpaceRepresentative)AuthenticateUser.authenticateUser(memberMap,"spacerepresentative");
                         if(SpaceRep!=null){
                             String dateAndTime = currentDatetime();
                             myWriter.write("["+dateAndTime+"] "+ SpaceRep.getMemberType() +" " +SpaceRep.getMemberUsername() +" succesfully logged in.\n");
@@ -221,7 +221,7 @@ public class MenuPopup{
                         }
                     break;
                     case 3:
-                        PolicyMaker currentPolMaker = (PolicyMaker)AuthenticateUser.authenticateUser(memberMap);
+                        PolicyMaker currentPolMaker = (PolicyMaker)AuthenticateUser.authenticateUser(memberMap,"policymaker");
                         if(currentPolMaker!=null){
                             String dateAndTime = currentDatetime();
                             myWriter.write("["+dateAndTime+"] "+ currentPolMaker.getMemberType() +" " +currentPolMaker.getMemberUsername() +" succesfully logged in.\n");
@@ -255,7 +255,7 @@ public class MenuPopup{
                         }
                     break;
                     case 4:
-                        Administrator admin = (Administrator)AuthenticateUser.authenticateUser(memberMap);
+                        Administrator admin = (Administrator)AuthenticateUser.authenticateUser(memberMap,"administrator");
                         if(admin!=null){
                             String dateAndTime = currentDatetime();
                             myWriter.write("["+dateAndTime+"] "+ admin.getMemberType() +" " +admin.getMemberUsername() +" succesfully logged in.\n");
