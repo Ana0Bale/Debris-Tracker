@@ -30,6 +30,7 @@ public class Administrator extends GeneralMember{
 
     /** An account is created by the administrator for any other actor of the system (e.g., Scientist, PolicyMaker, SpaceRepresentative, Administrator). */
     public void createUser(HashMap<String,GeneralMember> memberMapIn){
+        FileWriter myWriter = new FileWriter("LogFile.txt",true);
         ActorFactory userFactory = new ActorFactory();
         Scanner input = new Scanner(System.in);
         System.out.println("Enter the type of account to be created: ('scientist','administrator','spacerepresentative','policymaker')");
@@ -47,8 +48,11 @@ public class Administrator extends GeneralMember{
                 memberMapIn.put(username, newUser);
 
                 writeMemberInfoToFile(memberMapIn);
+                System.out.println("Account "+ username+ " was succesfully created.");
         
-                System.out.println("new user created");
+                String dateAndTime = currentDatetime();
+                myWriter.write("["+dateAndTime+"]  " + username+ " was created.\n");
+                myWriter.close();
             }else{
                 System.out.println("The username entered is taken. Please try to create an account again.");
             }
@@ -61,6 +65,7 @@ public class Administrator extends GeneralMember{
 
     /** An account is deleted by the administrator for any other actor of the system (e.g., Scientist, PolicyMaker, SpaceRepresentative, Administrator). */
     public void deleteUser(HashMap<String,GeneralMember> memberMapIn){
+        FileWriter myWriter = new FileWriter("LogFile.txt",true);
         Scanner input = new Scanner(System.in);
 
         System.out.println("Enter the username: ");
@@ -92,8 +97,7 @@ public class Administrator extends GeneralMember{
 
     /** An account is managed by the administrator for any other actor of the system (e.g., Scientist, PolicyMaker, SpaceRepresentative, Administrator). */
     public void manageUser(HashMap<String,GeneralMember> memberMapIn){
-        // String inputFile = "accounts.csv";
-
+        FileWriter myWriter = new FileWriter("LogFile.txt",true);
 
         Scanner userInput = new Scanner(System.in);
 
