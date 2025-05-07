@@ -2,7 +2,6 @@ package cs3331System;
 import java.io.IOException;
 import java.io.FileWriter;
 import java.util.HashMap;
-import java.util.Map;
 import java.util.Scanner;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -281,37 +280,19 @@ public class MenuPopup{
                                         System.out.println("Not a valid menu option. Try again.");
                                     }
                                     if (AdminChoice == 1){
-                                        System.out.println("before");
-                                        for (Map.Entry<String, GeneralMember> entry : memberMap.entrySet()){
-                                            System.out.println("Key: " + entry.getKey() + ", Value: " + entry.getValue());
-                                        }
+                                        
                                         admin.createUser(memberMap);
-                                        System.out.println("after");
-                                        for (Map.Entry<String, GeneralMember> entry : memberMap.entrySet()){
-                                            System.out.println("Key: " + entry.getKey() + ", Value: " + entry.getValue());
-                                        }
+                                        
                                     }
                                     else if (AdminChoice == 2){
-                                        System.out.println("before");
-                                        for (Map.Entry<String, GeneralMember> entry : memberMap.entrySet()){
-                                            System.out.println("Key: " + entry.getKey() + ", Value: " + entry.getValue());
-                                        }
+                                        
                                         admin.manageUser(memberMap);
-                                        System.out.println("after");
-                                        for (Map.Entry<String, GeneralMember> entry : memberMap.entrySet()){
-                                            System.out.println("Key: " + entry.getKey() + ", Value: " + entry.getValue());
-                                        }
+                                        
                                     }
                                     else if (AdminChoice == 3){
-                                        System.out.println("before");
-                                        for (Map.Entry<String, GeneralMember> entry : memberMap.entrySet()){
-                                            System.out.println("Key: " + entry.getKey() + ", Value: " + entry.getValue());
-                                        }
+                            
                                         admin.deleteUser(memberMap);
-                                        System.out.println("after");
-                                        for (Map.Entry<String, GeneralMember> entry : memberMap.entrySet()){
-                                            System.out.println("Key: " + entry.getKey() + ", Value: " + entry.getValue());
-                                        }
+                                        
                                     }
 
                                 }
