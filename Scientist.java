@@ -2,7 +2,6 @@ package cs3331System;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
-//import java.util.HashMap;
 import java.io.IOException;
 import java.util.LinkedList;
 import java.io.FileWriter;
@@ -12,7 +11,7 @@ import java.time.format.DateTimeFormatter;
 
 /** 
  * This interface is a blueprint with all methods needed to track space objects and assess debris orbits.
-    @author Mia Villela */
+ *   @author Mia Villela */
 interface TrackingSystem{
     /** Provides the information of all RocketBody. */
     public void trackRocketBodyInSpace() throws IOException;
@@ -23,7 +22,7 @@ interface TrackingSystem{
     /** Provides the information of all Unknown objects. */
     public void trackUnknownInSpace() throws IOException;
     /** Provides the information of all space objects in LEO. */
-    //public void trackObjectsInLEO() throws IOException;
+    public void trackObjectsInLEO() throws IOException;
     /** Determines which Debris is still in orbit and have which have exited the orbit. The information is written to a text file. Orbital drift of all debris is also calculated.
      * Orbit status and orbital drift risk are added with two new columsn to the rso_metrics CSV file. */
     public void assessOrbitStatus() throws IOException;
@@ -40,7 +39,6 @@ public class Scientist extends GeneralMember implements TrackingSystem{
         super();
     };
 
-    //new new
     /** Constructs an Scientist object with all parameters.
      * @param memberUsernameIn The username for the Scientist object
      * @param memberPasswordIn The password for the Scientist object
@@ -59,8 +57,9 @@ public class Scientist extends GeneralMember implements TrackingSystem{
         return dateAndTime;
     
     }
-
-    /** Print out the information of all RocketBody and log the activity in the log file. */
+    /** Print out the information of all RocketBody and log the activity in the log file. 
+     * @throws IOException handles any error that may occur when writing to the file or handling LinkedList
+    */
     public void trackRocketBodyInSpace() throws IOException{
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
@@ -76,7 +75,9 @@ public class Scientist extends GeneralMember implements TrackingSystem{
         myWriter.close();
     }
 
-    /** Print out the information of all Debris and log the activity in the log file. */
+    /** Print out the information of all Debris and log the activity in the log file.
+     * @throws IOException handles any error that may occur when writing to the file or handling LinkedList
+     */
     public void trackDebrisInSpace() throws IOException{
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
@@ -92,7 +93,9 @@ public class Scientist extends GeneralMember implements TrackingSystem{
         myWriter.close();
     }
 
-    /** Print out the information of all Payload and log the activity in the log file. */
+    /** Print out the information of all Payload and log the activity in the log file.
+     * @throws IOException handles any error that may occur when writing to the file or handling LinkedList
+     */
     public void trackPayloadInSpace() throws IOException{
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
@@ -108,7 +111,9 @@ public class Scientist extends GeneralMember implements TrackingSystem{
         myWriter.close();
     }
 
-    /** Print out the information of all Unknown objects and log the activity in the log file. */
+    /** Print out the information of all Unknown objects and log the activity in the log file. 
+    * @throws IOException handles any error that may occur when writing to the file or handling LinkedList
+    */
     public void trackUnknownInSpace() throws IOException{
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
@@ -124,7 +129,9 @@ public class Scientist extends GeneralMember implements TrackingSystem{
         myWriter.close();
     }
 
-    /** Print out the information of all space objects in the LEO orbit and log the activity in the log file. */
+    /** Print out the information of all space objects in the LEO orbit and log the activity in the log file.
+     * @throws IOException handles any error that may occur when writing to the file or handling LinkedList
+     */
     public void trackObjectsInLEO() throws IOException{
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
@@ -142,7 +149,8 @@ public class Scientist extends GeneralMember implements TrackingSystem{
 
     /** Determine which Debris objects are still in orbit or have exited the orbit and write the findings in a txt file.
      * Determine the orbital drift of all debris and create two new columns in the rso_metrics CSV file with the drift risk and orbit status.
-     * Log activity in the log file. */
+     * Log activity in the log file. 
+     * @throws IOException handles any error that may occur when writing to the file or handling LinkedList*/
     public void assessOrbitStatus() throws IOException{
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
         String dateAndTime = currentDatetime();

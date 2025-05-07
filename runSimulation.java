@@ -12,7 +12,7 @@ public class runSimulation{
     }
     /** Accesses and displays the main menu which ultimately allows the user to use all assets of what the program is
      * @param args command line argument array
-     * @throws UIDisplayException handles any possible errors from user input or other classses */
+     * @throws UIDisplayException handles any possible errors from the Menu class, which displays information and options */
     public static void main(String [] args) throws UIDisplayException{
         MenuPopup menu = new MenuPopup();
         try {
@@ -20,9 +20,5 @@ public class runSimulation{
         } catch (IOException e) {
             throw new UIDisplayException("Error displaying User-Interface: necessary resources did not load");
         }
-        //This was just to help me see if TrackObjects worked 
-        //Scientist scientist = new Scientist(null, null);
-        //scientist.trackObjectsInLEO();
-        //scientist.assessOrbitStatus();
     }
 }

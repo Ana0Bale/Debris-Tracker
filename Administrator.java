@@ -5,6 +5,8 @@ import java.util.Map;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 /**
@@ -16,7 +18,6 @@ public class Administrator extends GeneralMember{
         super();
     };
 
-    //new new
     /** Constructs an Administrator object with all parameters. 
      * @param memberUsernameIn The username for the GeneralMember object
      * @param memberPasswordIn The password for the GeneralMember object
@@ -26,15 +27,18 @@ public class Administrator extends GeneralMember{
     public Administrator(String memberUsernameIn, String memberPasswordIn, String memberNameIn, String memberTypeIn){
         super(memberUsernameIn,memberPasswordIn,memberNameIn,memberTypeIn);
     }
-    //new new
-    public static String currentDatetime() {
-      DateTimeFormatter var0 = DateTimeFormatter.ofPattern("[yyyy-MM-dd HH:mm:ss]");
-      String var1 = LocalDateTime.now().format(var0);
-      return var1;
+    /** 
+     * Gather the currents date and time and formats it as a string that will serve to log activities in a file.
+     * @return The current date and time. */
+    public static String currentDatetime(){
+        DateTimeFormatter datetimeFormat = DateTimeFormatter.ofPattern("[yyyy-MM-dd HH:mm:ss]");
+        String dateAndTime = LocalDateTime.now().format(datetimeFormat);
+        return dateAndTime;
+    
     }
-
-    /** An account is created by the administrator for any other actor of the system (e.g., Scientist, PolicyMaker, SpaceRepresentative, Administrator). */
-    public void createUser(HashMap<String,GeneralMember> memberMapIn)throws IOException {
+    /** An account is created by the administrator for any other actor of the system (e.g., Scientist, PolicyMaker, SpaceRepresentative, Administrator). 
+     * @throws IOException */
+    public void createUser(HashMap<String,GeneralMember> memberMapIn) throws IOException{
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
         ActorFactory userFactory = new ActorFactory();
         Scanner input = new Scanner(System.in);
@@ -61,15 +65,14 @@ public class Administrator extends GeneralMember{
             }else{
                 System.out.println("The username entered is taken. Please try to create an account again.");
             }
-
         }catch (IllegalArgumentException e){
             System.out.println(e.getMessage());
-
         }
     }
 
-    /** An account is deleted by the administrator for any other actor of the system (e.g., Scientist, PolicyMaker, SpaceRepresentative, Administrator). */
-    public void deleteUser(HashMap<String,GeneralMember> memberMapIn)throws IOException {
+    /** An account is deleted by the administrator for any other actor of the system (e.g., Scientist, PolicyMaker, SpaceRepresentative, Administrator). 
+     * @throws IOException */
+    public void deleteUser(HashMap<String,GeneralMember> memberMapIn) throws IOException{
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
         Scanner input = new Scanner(System.in);
 
@@ -90,18 +93,14 @@ public class Administrator extends GeneralMember{
             }else{
                 System.out.println("The account was not deleted.");
             }
-
-    
-            
         }else{
             System.out.println("The username entered does not exist.");
         }
-
-
     }
 
-    /** An account is managed by the administrator for any other actor of the system (e.g., Scientist, PolicyMaker, SpaceRepresentative, Administrator). */
-    public void manageUser(HashMap<String,GeneralMember> memberMapIn)throws IOException {
+    /** An account is managed by the administrator for any other actor of the system (e.g., Scientist, PolicyMaker, SpaceRepresentative, Administrator). 
+     * @throws IOException */
+    public void manageUser(HashMap<String,GeneralMember> memberMapIn) throws IOException{
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
 
         Scanner userInput = new Scanner(System.in);
@@ -178,6 +177,5 @@ public class Administrator extends GeneralMember{
         } catch (IOException e) {
             System.out.println("The file is not being read properly.");
         }
-
     }
 }

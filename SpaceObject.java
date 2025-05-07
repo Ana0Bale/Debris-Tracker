@@ -61,9 +61,6 @@ public class SpaceObject{
     * @param row A type of String Array that sets the retrieves the data from said "location", the value in parenthesis, in the csv 
      * @throws IOException */
     public SpaceObject(String[] row, String[] headerRow) throws IOException{
-        //LinkedList<String[]> objectsList = CSVFileReader.csvReader();
-        //String[] headerRow = objectsList.get(0);
-        //this.record_id = row[0];
         for(int i = 0; i < headerRow.length; i++){
             switch(headerRow[i].trim().toLowerCase()){
                 case "record_id":
@@ -226,16 +223,21 @@ class Unknown extends SpaceObject{
         return unknownObjectsList;
     }
 }
+
+/** This class represents the space object labeled "LEO" and inherits all attributes of SpaceObject class
+ * @author Anali Bailey
+ * @version 1.0
+ */
 class LEO extends SpaceObject{
-    /** This is a constructor for Unknown that calls the overriden constructor from SpaceObject
+    /** This is a constructor for LEO that calls the overriden constructor from SpaceObject
      * @param row A type of String Array that sets the retrieves the data from said "location", the value in parenthesis, in the csv 
      * @throws IOException */
     public LEO(String[] row, String[] headerRow) throws IOException{
         super(row, headerRow);
     }
-    /** Creates a LinkedList for the space objects only labeled as "unknown" by checking if the keyword matches to the space object
+    /** Creates a LinkedList for the space objects only labeled as "LEO" by checking if the keyword matches to the space object
      * @param csvlinkedList the full LinkedList retrieved from the CSVFileReader which includes all data for space objects
-     * @return A LinkedList loaded with all instances that are only labeled as "unknown"
+     * @return A LinkedList loaded with all instances that are only labeled as "LEO"
      * @throws IOException 
      */
     public static LinkedList<LEO> leoObjectInformation(LinkedList<String[]> csvlinkedList, String[] headerRow) throws IOException{ 

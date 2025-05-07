@@ -15,7 +15,7 @@ public class AuthenticateUser {
      * @param memberMapIn The hashmap containing all user accounts and objects.
      * @return The object found or null.
      */
-    public static GeneralMember authenticateUser(HashMap<String,GeneralMember> memberMapIn, String correctObjectType){
+    public static GeneralMember authenticateUser(HashMap<String,GeneralMember> memberMapIn){
         Scanner userInput = new Scanner(System.in);
         System.out.println("Please enter the username: ");
         String usernameInput = userInput.next();
@@ -26,11 +26,9 @@ public class AuthenticateUser {
 
         GeneralMember currentTemp = memberMapIn.get(usernameInput);
 
-        if(memberMapIn.containsKey(usernameInput) && currentTemp.getMemberPassword().equals(passwordInput) && typeInput.equals(currentTemp.getMemberType()) && currentTemp.getMemberType().equalsIgnoreCase(correctObjectType)){
+        if(memberMapIn.containsKey(usernameInput) && currentTemp.getMemberPassword().equals(passwordInput) && typeInput.equals(currentTemp.getMemberType())){
             return currentTemp;
         }
         return null;
-
-    }
-    
+    } 
 }

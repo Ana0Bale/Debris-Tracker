@@ -3,7 +3,6 @@ import java.io.IOException;
 import java.io.FileWriter;
 import java.util.HashMap;
 import java.util.Map;
-//import java.io.IOException;
 import java.util.Scanner;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -45,7 +44,6 @@ public class MenuPopup{
         int PolChoice;
         int AdminChoice;
 
-        AuthenticateUser newAuthenticator = new AuthenticateUser();
             do{
                 boolean startMenu = false;
                 userInput = "";
@@ -75,7 +73,7 @@ public class MenuPopup{
 
                 switch(mainMenuChoice){
                     case 1:
-                        Scientist scientist = (Scientist)AuthenticateUser.authenticateUser(memberMap,"scientist");
+                        Scientist scientist = (Scientist)AuthenticateUser.authenticateUser(memberMap);
                         if(scientist!=null){ 
                             String dateAndTime = currentDatetime();
                             myWriter.write("["+dateAndTime+"] "+ scientist.getMemberType() +" " +scientist.getMemberUsername() +" succesfully logged in.\n");
@@ -181,7 +179,7 @@ public class MenuPopup{
                         }
                     break;
                     case 2:
-                        SpaceRepresentative SpaceRep = (SpaceRepresentative)AuthenticateUser.authenticateUser(memberMap,"spacerepresentative");
+                        SpaceRepresentative SpaceRep = (SpaceRepresentative)AuthenticateUser.authenticateUser(memberMap);
                         if(SpaceRep!=null){
                             String dateAndTime = currentDatetime();
                             myWriter.write("["+dateAndTime+"] "+ SpaceRep.getMemberType() +" " +SpaceRep.getMemberUsername() +" succesfully logged in.\n");
@@ -221,7 +219,7 @@ public class MenuPopup{
                         }
                     break;
                     case 3:
-                        PolicyMaker currentPolMaker = (PolicyMaker)AuthenticateUser.authenticateUser(memberMap,"policymaker");
+                        PolicyMaker currentPolMaker = (PolicyMaker)AuthenticateUser.authenticateUser(memberMap);
                         if(currentPolMaker!=null){
                             String dateAndTime = currentDatetime();
                             myWriter.write("["+dateAndTime+"] "+ currentPolMaker.getMemberType() +" " +currentPolMaker.getMemberUsername() +" succesfully logged in.\n");
@@ -255,7 +253,7 @@ public class MenuPopup{
                         }
                     break;
                     case 4:
-                        Administrator admin = (Administrator)AuthenticateUser.authenticateUser(memberMap,"administrator");
+                        Administrator admin = (Administrator)AuthenticateUser.authenticateUser(memberMap);
                         if(admin!=null){
                             String dateAndTime = currentDatetime();
                             myWriter.write("["+dateAndTime+"] "+ admin.getMemberType() +" " +admin.getMemberUsername() +" succesfully logged in.\n");
@@ -292,7 +290,6 @@ public class MenuPopup{
                                         for (Map.Entry<String, GeneralMember> entry : memberMap.entrySet()){
                                             System.out.println("Key: " + entry.getKey() + ", Value: " + entry.getValue());
                                         }
-                                        //idCounter++;
                                     }
                                     else if (AdminChoice == 2){
                                         System.out.println("before");
@@ -329,7 +326,6 @@ public class MenuPopup{
                 }
             } while(mainMenuChoice != 5);
             
-            //FileWriter myWriter = new FileWriter("LogFile.txt",true);
             String dateAndTime = currentDatetime();
             myWriter.write("["+ dateAndTime+"] The session has ended.\n");
             myWriter.close();

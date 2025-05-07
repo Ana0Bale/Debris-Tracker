@@ -1,6 +1,7 @@
 package cs3331System;
 
 import java.io.IOException;
+
 /** This interface provides a method for the generation of a debris impact report for the SpaceRepresentative.
  * @author Mia Villela */
 interface DebrisImpactReport {
@@ -23,7 +24,6 @@ public class PolicyMaker extends GeneralMember implements DebrisImpactReport, Ri
         super();
     }
 
-    //new new
     /** Constructs an PolicyMaker object with all parameters. 
      * @param memberUsernameIn The username for the PolicyMaker object
      * @param memberPasswordIn The password for the PolicyMaker object
@@ -33,14 +33,10 @@ public class PolicyMaker extends GeneralMember implements DebrisImpactReport, Ri
     public PolicyMaker(String memberUsernameIn, String memberPasswordIn, String memberNameIn, String memberTypeIn){
         super(memberUsernameIn,memberPasswordIn,memberNameIn,memberTypeIn);
     }
-    //new new
-
-
     /** Generates an impact report. */
     public void generateImpactReport() throws IOException{
         System.out.println("Debris impact report generated.");
     }
-
     /** Provides assess risk levels. */
     public void generateRiskLevel() throws IOException{
         System.out.println("Risk levels were assessed.");

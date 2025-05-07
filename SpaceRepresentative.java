@@ -39,6 +39,9 @@ public class SpaceRepresentative extends GeneralMember implements ImpactAnalysis
     public SpaceRepresentative(String memberUsernameIn, String memberPasswordIn, String memberNameIn, String memberTypeIn){
         super(memberUsernameIn,memberPasswordIn,memberNameIn,memberTypeIn);
     }
+    /** 
+     * Gather the currents date and time and formats it as a string that will serve to log activities in a file.
+     * @return The current date and time. */
     public static String currentDatetime(){
         DateTimeFormatter datetimeFormat = DateTimeFormatter.ofPattern("[yyyy-MM-dd HH:mm:ss]");
         String dateAndTime = LocalDateTime.now().format(datetimeFormat);
@@ -46,7 +49,9 @@ public class SpaceRepresentative extends GeneralMember implements ImpactAnalysis
     
     }
 
-    /** Analyzes long-term impact. */
+    /** Analyzes long-term impact by checking if a space object is more than 200 days old and has a conjunction count greater than 0. 
+     * @throws IOException handles any error that may occur when writing to the file or handling LinkedList
+    */
     public void longTermImpact() throws IOException{
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
@@ -65,10 +70,11 @@ public class SpaceRepresentative extends GeneralMember implements ImpactAnalysis
         myWriter.close();
     }
 
-    /** Generates a density report. */
+    /** Generates a density report according to user-input of upper and lower limits.
+     * @throws IOException handles any error that may occur when writing to the file or handling LinkedList
+     */
     public void debrisDensityReport() throws IOException{
         FileWriter myWriter = new FileWriter("LogFile.txt",true);
-        //LinkedList<String[]> csvLinkedList = CSVFileReader.csvReader();
 
         LinkedList<String[]> objectsList = CSVFileReader.csvReader();
         String[] headerRow = objectsList.remove(0);
@@ -78,7 +84,7 @@ public class SpaceRepresentative extends GeneralMember implements ImpactAnalysis
         try{
             System.out.print("Enter a longitude value for the lower limit: ");
             double lowerlim = input.nextDouble();
-            System.out.print("Enter a longitude value for the lower limit: ");
+            System.out.print("Enter a longitude value for the upper limit: ");
             double upperlim = input.nextDouble();
 
             int inRangeCntr = 0;
