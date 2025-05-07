@@ -29,6 +29,7 @@ public class MenuPopup{
     /** Prints out a series of menus based off of user-input and retrieves necessary information from specific classes
      * @throws IOException to catch any possible errors from interpreting data from the user or other classes */
     public void printMenu() throws IOException{ 
+        FileWriter myWriter = new FileWriter("LogFile.txt",true);
         Scanner input = new Scanner(System.in);
 
         HashMap<String, GeneralMember> memberMap = new HashMap<>();
@@ -44,7 +45,7 @@ public class MenuPopup{
         int PolChoice;
         int AdminChoice;
 
-        AuthenticateUser newAuthenticator = new AuthenticateUser();
+   
             do{
                 boolean startMenu = false;
                 userInput = "";
@@ -75,7 +76,10 @@ public class MenuPopup{
                 switch(mainMenuChoice){
                     case 1:
                         Scientist scientist = (Scientist)AuthenticateUser.authenticateUser(memberMap);
-                        if(scientist!=null){    
+                        if(scientist!=null){
+                            String dateAndTime = currentDatetime();
+                            myWriter.write("["+dateAndTime+"] "+ currentSci.getMemberType() +" " +currentSci.getMemberUsername() +" succesfully logged in.\n");
+                            myWriter.close();
                             do{
                                 startMenu = false;
                                 ScChoice = -1;
@@ -179,6 +183,9 @@ public class MenuPopup{
                     case 2:
                         SpaceRepresentative SpaceRep = (SpaceRepresentative)AuthenticateUser.authenticateUser(memberMap);
                         if(SpaceRep!=null){
+                            String dateAndTime = currentDatetime();
+                            myWriter.write("["+dateAndTime+"] "+ currentSpaceRep.getMemberType() +" " +currentSpaceRep.getMemberUsername() +" succesfully logged in.\n");
+                            myWriter.close();
                             do{
                                 startMenu = false;
                                 SpRepChoice = -1;
@@ -216,6 +223,9 @@ public class MenuPopup{
                     case 3:
                         PolicyMaker currentPolMaker = (PolicyMaker)AuthenticateUser.authenticateUser(memberMap);
                         if(currentPolMaker!=null){
+                            String dateAndTime = currentDatetime();
+                            myWriter.write("["+dateAndTime+"] "+ currentPolMaker.getMemberType() +" " +currentPolMaker.getMemberUsername() +" succesfully logged in.\n");
+                            myWriter.close();
                             do{
                                 startMenu = false;
                                 PolChoice = -1;
@@ -247,6 +257,9 @@ public class MenuPopup{
                     case 4:
                         Administrator admin = (Administrator)AuthenticateUser.authenticateUser(memberMap);
                         if(admin!=null){
+                            String dateAndTime = currentDatetime();
+                            myWriter.write("["+dateAndTime+"] "+ currentAdmin.getMemberType() +" " +currentAdmin.getMemberUsername() +" succesfully logged in.\n");
+                            myWriter.close();
                             do{
                                 startMenu = false;
                                 AdminChoice = -1;
@@ -316,7 +329,6 @@ public class MenuPopup{
                 }
             } while(mainMenuChoice != 5);
             
-            FileWriter myWriter = new FileWriter("LogFile.txt",true);
             String dateAndTime = currentDatetime();
             myWriter.write("["+ dateAndTime+"] The session has ended.\n");
             myWriter.close();
