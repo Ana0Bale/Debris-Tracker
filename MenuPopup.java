@@ -245,8 +245,8 @@ public class MenuPopup{
                         }
                     break;
                     case 4:
-                        //Administrator admin = (Administrator)AuthenticateUser.authenticateUser(memberMap);
-                        //if(admin!=null){
+                        Administrator admin = (Administrator)AuthenticateUser.authenticateUser(memberMap);
+                        if(admin!=null){
                             do{
                                 startMenu = false;
                                 AdminChoice = -1;
@@ -307,11 +307,11 @@ public class MenuPopup{
                                 }
 
                             }while(AdminChoice != 4);
-                        //}
-                        //else{
-                        //     System.out.println("The system could not authenticate the user. Please try again.");
-                        //     break;
-                        //}
+                        }
+                        else{
+                             System.out.println("The system could not authenticate the user. Please try again.");
+                             break;
+                        }
                     break;
                 }
             } while(mainMenuChoice != 5);
