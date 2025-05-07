@@ -72,7 +72,11 @@ public class Administrator extends GeneralMember{
             if(confirmChange.equalsIgnoreCase("yes")){
                 memberMapIn.remove(username);
                 writeMemberInfoToFile(memberMapIn);
-                System.out.println("The account was deleted.");
+                
+                System.out.println("Account "+username+ " was succesfully deleted.");
+                String dateAndTime = currentDatetime();
+                myWriter.write("["+dateAndTime+"] "+ username+" was deleted.\n");
+                myWriter.close();
             }else{
                 System.out.println("The account was not deleted.");
             }
@@ -115,6 +119,9 @@ public class Administrator extends GeneralMember{
                     confirmChange = userInput.next();
                     if(confirmChange.equalsIgnoreCase("yes")){
                         temp.setMemberPassword(newPassword);
+                        String dateAndTime = currentDatetime();
+                        myWriter.write("["+dateAndTime+"] "+ username+" Password succesfully changed.\n");
+                        myWriter.close();
                     }else{
                         System.out.println("Changes cannot be made, please try again.");
                     }
@@ -129,6 +136,9 @@ public class Administrator extends GeneralMember{
                         temp.setMemberUsername(newUsername);
                         memberMapIn.remove(username);
                         memberMapIn.put(newUsername,temp);
+                        String dateAndTime = currentDatetime();
+                        myWriter.write("["+dateAndTime+"] "+ username+" Username succesfully changed.\n");
+                        myWriter.close();
                     }else{
                         System.out.println("Changes cannot be made, please try again.");
                     }
