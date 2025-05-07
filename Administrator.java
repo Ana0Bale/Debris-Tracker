@@ -51,7 +51,7 @@ public class Administrator extends GeneralMember{
                 System.out.println("Account "+ username+ " was succesfully created.");
         
                 String dateAndTime = currentDatetime();
-                myWriter.write("["+dateAndTime+"]  " + username+ " was created.\n");
+                myWriter.write("["+dateAndTime+"] Account "+ username+ " was succesfully created.\n");
                 myWriter.close();
             }else{
                 System.out.println("The username entered is taken. Please try to create an account again.");
@@ -80,7 +80,7 @@ public class Administrator extends GeneralMember{
                 
                 System.out.println("Account "+username+ " was succesfully deleted.");
                 String dateAndTime = currentDatetime();
-                myWriter.write("["+dateAndTime+"] "+ username+" was deleted.\n");
+                myWriter.write("["+dateAndTime+"]" + " Account "+username+ " was succesfully deleted.\n");
                 myWriter.close();
             }else{
                 System.out.println("The account was not deleted.");
