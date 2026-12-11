@@ -178,5 +178,7 @@ When a Scientist runs **Assess if Debris is Still in Orbit**, each debris object
 - **CSV parsing is simple.** Fields containing commas are not handled, apart from the specific geohash case described above.
  
 ## Authors and Acknowledgments
+
 Mia Villela and Anali Bailey
+
 CS 3331, Advanced Object-Oriented Programming
